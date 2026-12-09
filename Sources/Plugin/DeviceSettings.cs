@@ -160,11 +160,6 @@ namespace User.ActiveBeltTensioner
             get { return _reducedOutputTemperature; }
             set
             {
-                value = Math.Min(
-                    Math.Max(value, 40),
-                    _stoppedOutputTemperature - 1
-                );
-
                 if (_reducedOutputTemperature != value)
                 {
                     _reducedOutputTemperature = value;
@@ -179,11 +174,6 @@ namespace User.ActiveBeltTensioner
             get { return _stoppedOutputTemperature; }
             set
             {
-                value = Math.Min(
-                    Math.Max(value, _reducedOutputTemperature + 1),
-                    80
-                );
-
                 if (_stoppedOutputTemperature != value)
                 {
                     _stoppedOutputTemperature = value;
