@@ -456,10 +456,8 @@ L'utilisation de cette option effacera tous les paramètres **SABT** que vous av
 Le fichier journal **SimHub** n’a pas pu être copié dans votre presse-papiers ; il était soit manquant, vide ou autrement inaccessible.</value>
   </data>
   <data name="SABT_Message_SettingsCopyFailure" xml:space="preserve">
-    <value>---BEGIN TEXT---
-#Échec de la copie des paramètres
-Les paramètres **JSON** n'ont pas pu être copiés dans votre presse-papiers ; ils étaient soit manquants, vides ou inaccessibles.
----END TEXT---</value>
+    <value>#Échec de la copie des paramètres
+Les paramètres **JSON** n'ont pas pu être copiés dans votre presse-papiers ; ils étaient soit manquants, vides ou inaccessibles.</value>
   </data>
   <data name="SABT_Message_LogCopied" xml:space="preserve">
     <value>#Journal copié dans le presse-papiers
