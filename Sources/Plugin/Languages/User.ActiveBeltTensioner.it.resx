@@ -456,10 +456,8 @@ Sei sicuro di voler procedere?</value>
 Il file di log di **SimHub** non è stato copiato negli appunti; era mancante, vuoto o altrimenti inaccessibile.</value>
   </data>
   <data name="SABT_Message_SettingsCopyFailure" xml:space="preserve">
-    <value>---BEGIN TEXT---
-#Copia delle impostazioni non riuscita
-Il **JSON** delle impostazioni non è stato copiato negli appunti; era mancante, vuoto o altrimenti inaccessibile.
----END TEXT---</value>
+    <value>#Copia delle impostazioni non riuscita
+Il **JSON** delle impostazioni non è stato copiato negli appunti; era mancante, vuoto o altrimenti inaccessibile.</value>
   </data>
   <data name="SABT_Message_LogCopied" xml:space="preserve">
     <value>#Log copiato negli appunti

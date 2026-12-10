@@ -456,10 +456,8 @@ Möchten Sie wirklich fortfahren?</value>
 Die **SimHub**-Protokolldatei konnte nicht in Ihre Zwischenablage kopiert werden; sie war entweder nicht vorhanden, leer oder anderweitig nicht zugänglich.</value>
   </data>
   <data name="SABT_Message_SettingsCopyFailure" xml:space="preserve">
-    <value>---BEGIN TEXT---
-#Kopieren der Einstellungen fehlgeschlagen
-Die **JSON**-Einstellungen konnten nicht in die Zwischenablage kopiert werden; sie fehlten entweder, waren leer oder anderweitig nicht zugänglich.
----END TEXT---</value>
+    <value>#Kopieren der Einstellungen fehlgeschlagen
+Die **JSON**-Einstellungen konnten nicht in die Zwischenablage kopiert werden; sie fehlten entweder, waren leer oder anderweitig nicht zugänglich.</value>
   </data>
   <data name="SABT_Message_LogCopied" xml:space="preserve">
     <value>#Protokoll in die Zwischenablage kopiert
