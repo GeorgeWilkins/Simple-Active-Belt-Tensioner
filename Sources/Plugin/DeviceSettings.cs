@@ -135,6 +135,20 @@ namespace User.ActiveBeltTensioner
             }
         }
 
+        private bool _isDeveloper = false;
+        public bool IsDeveloper
+        {
+            get { return _isDeveloper; }
+            set
+            {
+                if (_isDeveloper != value)
+                {
+                    _isDeveloper = value;
+                    InvokePropertyChange(nameof(IsDeveloper));
+                }
+            }
+        }
+
         private bool _isAutomaticallySwitching = true;
         public bool IsAutomaticallySwitching
         {

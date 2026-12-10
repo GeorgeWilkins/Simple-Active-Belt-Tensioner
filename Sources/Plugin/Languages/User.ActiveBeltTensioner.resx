@@ -287,6 +287,9 @@ Would you like to automatically **disable effects** to proceed?</value>
   <data name="SABT_Label_EnableEffects" xml:space="preserve">
     <value>Enable Effects</value>
   </data>
+  <data name="SABT_Label_EnableDeveloper" xml:space="preserve">
+    <value>Enable Developer Options</value>
+  </data>
   <data name="SABT_Label_AutomaticSwitching" xml:space="preserve">
     <value>Auto-Switching</value>
   </data>
@@ -308,6 +311,9 @@ Would you like to automatically **disable effects** to proceed?</value>
   <data name="SABT_Title_Configuration" xml:space="preserve">
     <value>Configuration</value>
   </data>
+  <data name="SABT_Title_Developer" xml:space="preserve">
+    <value>Developer</value>
+  </data>
   <data name="SABT_Title_Troubleshooting" xml:space="preserve">
     <value>Troubleshooting</value>
   </data>
@@ -316,6 +322,9 @@ Would you like to automatically **disable effects** to proceed?</value>
   </data>
   <data name="SABT_Tab_Configuration" xml:space="preserve">
     <value>Configuration</value>
+  </data>
+  <data name="SABT_Tab_Developer" xml:space="preserve">
+    <value>Developer</value>
   </data>
   <data name="SABT_Button_Shake" xml:space="preserve">
     <value>Shake</value>
@@ -573,6 +582,13 @@ You can then use the **Controls And Events** menu to assign your input devices t
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
     <value>If you feel that one belt is pulling too hard relative to the others, you can reduce that belt's tension output here. This is **not recommended**, as it usually indicates you have a mechanical problem with your setup that needs to be resolved. If you aren't using _belt rollers_, consider adding them before adjusting these settings.</value>
+  </data>
+  <data name="SABT_Text_Developer" xml:space="preserve">
+    <value>This tab can only be accessed by manually setting **IsDeveloper: true** in the plugin's settings JSON file. If you've done this, it's with the understanding that the options in this tab may cause unexpected or potentially unsafe behavior, or reduce performance of the plugin.
+
+If you did not do this, toggle the **Enable Developer Options** slider above to hide the tab. Using the **Reset Settings &amp; Profiles** button on the first tab is also recommended.
+
+_The options and functionality available under this tab are yet to be determined_</value>
   </data>
   <data name="SABT_Text_Preferences" xml:space="preserve">
     <value>These general preferences apply to all situations, games and vehicle classes. Make sure these are correct before moving on to adjusting other settings.</value>
