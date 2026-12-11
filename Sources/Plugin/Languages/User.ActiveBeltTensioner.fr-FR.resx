@@ -287,6 +287,9 @@ Voulez-vous **désactiver les effets** automatiquement pour continuer ?</value>
   <data name="SABT_Label_EnableEffects" xml:space="preserve">
     <value>Activer les Effets</value>
   </data>
+  <data name="SABT_Label_EnableDeveloper" xml:space="preserve">
+    <value>Activer les options pour les développeurs</value>
+  </data>
   <data name="SABT_Label_AutomaticSwitching" xml:space="preserve">
     <value>Commutation Automatique</value>
   </data>
@@ -308,6 +311,9 @@ Voulez-vous **désactiver les effets** automatiquement pour continuer ?</value>
   <data name="SABT_Title_Configuration" xml:space="preserve">
     <value>Configuration</value>
   </data>
+  <data name="SABT_Title_Developer" xml:space="preserve">
+    <value>Développeur</value>
+  </data>
   <data name="SABT_Title_Troubleshooting" xml:space="preserve">
     <value>Résolution des problèmes</value>
   </data>
@@ -316,6 +322,9 @@ Voulez-vous **désactiver les effets** automatiquement pour continuer ?</value>
   </data>
   <data name="SABT_Tab_Configuration" xml:space="preserve">
     <value>Configuration</value>
+  </data>
+  <data name="SABT_Tab_Developer" xml:space="preserve">
+    <value>Développeur</value>
   </data>
   <data name="SABT_Button_Shake" xml:space="preserve">
     <value>Secouer</value>
@@ -573,6 +582,11 @@ Vous pouvez ensuite utiliser le menu **Controls And Events** pour attribuer vos 
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
     <value>Si vous avez l'impression qu'une courroie tire trop fort par rapport aux autres, vous pouvez réduire ici la tension appliquée par cette courroie. Cela **n'est pas recommandé**, car cela indique généralement un problème mécanique dans votre installation qui doit être résolu. Si vous n'utilisez pas de _galets de courroie_, envisagez d'en ajouter avant d'ajuster ces paramètres.</value>
+  </data>
+  <data name="SABT_Text_Developer" xml:space="preserve">
+    <value>Cet onglet n'est accessible qu'en définissant manuellement **IsDeveloper: true** dans le fichier JSON des paramètres du plugin. Si vous avez fait cela, c'est avec la compréhension que les options de cet onglet peuvent entraîner un comportement inattendu ou potentiellement dangereux, ou réduire les performances du plugin.
+
+Si vous n'avez pas fait cela, désactivez le curseur **Enable Developer Options** ci-dessus pour masquer l'onglet. Il est également recommandé d'utiliser le bouton **Réinitialiser les paramètres &amp; les profils** sur le premier onglet.</value>
   </data>
   <data name="SABT_Text_Preferences" xml:space="preserve">
     <value>Ces préférences générales s’appliquent à toutes les situations, à tous les jeux et à toutes les classes de véhicules. Assurez-vous qu’elles sont correctes avant de passer au réglage des autres paramètres.</value>

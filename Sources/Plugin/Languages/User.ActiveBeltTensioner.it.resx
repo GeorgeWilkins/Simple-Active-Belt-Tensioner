@@ -287,6 +287,9 @@ Vuoi **disabilitare gli effetti** automaticamente per procedere?</value>
   <data name="SABT_Label_EnableEffects" xml:space="preserve">
     <value>Abilita Affetti</value>
   </data>
+  <data name="SABT_Label_EnableDeveloper" xml:space="preserve">
+    <value>Abilita opzioni sviluppatore</value>
+  </data>
   <data name="SABT_Label_AutomaticSwitching" xml:space="preserve">
     <value>Commutazione Automatica</value>
   </data>
@@ -308,6 +311,9 @@ Vuoi **disabilitare gli effetti** automaticamente per procedere?</value>
   <data name="SABT_Title_Configuration" xml:space="preserve">
     <value>Configurazione</value>
   </data>
+  <data name="SABT_Title_Developer" xml:space="preserve">
+    <value>Sviluppatore</value>
+  </data>
   <data name="SABT_Title_Troubleshooting" xml:space="preserve">
     <value>Risoluzione dei problemi</value>
   </data>
@@ -316,6 +322,9 @@ Vuoi **disabilitare gli effetti** automaticamente per procedere?</value>
   </data>
   <data name="SABT_Tab_Configuration" xml:space="preserve">
     <value>Configurazione</value>
+  </data>
+  <data name="SABT_Tab_Developer" xml:space="preserve">
+    <value>Sviluppatore</value>
   </data>
   <data name="SABT_Button_Shake" xml:space="preserve">
     <value>Agita</value>
@@ -573,6 +582,11 @@ Puoi quindi usare il menu **Controls And Events** per assegnare i tuoi dispositi
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
     <value>Se ritieni che una cinghia stia tirando troppo rispetto alle altre, qui puoi ridurre l'uscita di tensione di quella cinghia. Questo **non è consigliato**, poiché di solito indica che c'è un problema meccanico nella tua configurazione che deve essere risolto. Se non stai usando i _rulli per cinghia_, considera di aggiungerli prima di modificare queste impostazioni.</value>
+  </data>
+  <data name="SABT_Text_Developer" xml:space="preserve">
+    <value>Questa scheda è accessibile solo impostando manualmente **IsDeveloper: true** nel file JSON delle impostazioni del plugin. Se lo hai fatto, è nella consapevolezza che le opzioni in questa scheda possono causare comportamenti imprevisti o potenzialmente non sicuri, oppure ridurre le prestazioni del plugin.
+
+Se non lo hai fatto, attiva/disattiva il cursore **Enable Developer Options** sopra per nascondere la scheda. Si consiglia anche di utilizzare il pulsante **Reimposta Impostazioni &amp; Profili** nella prima scheda.</value>
   </data>
   <data name="SABT_Text_Preferences" xml:space="preserve">
     <value>Queste preferenze generali si applicano a tutte le situazioni, i giochi e le classi di veicoli. Assicurati che siano corrette prima di passare alla regolazione di altre impostazioni.</value>

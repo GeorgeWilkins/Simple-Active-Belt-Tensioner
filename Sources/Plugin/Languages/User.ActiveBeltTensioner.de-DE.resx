@@ -287,6 +287,9 @@ Möchten Sie automatisch **Effekte deaktivieren**, um fortzufahren?</value>
   <data name="SABT_Label_EnableEffects" xml:space="preserve">
     <value>Effekte Aktivieren</value>
   </data>
+  <data name="SABT_Label_EnableDeveloper" xml:space="preserve">
+    <value>Entwickleroptionen aktivieren</value>
+  </data>
   <data name="SABT_Label_AutomaticSwitching" xml:space="preserve">
     <value>Automatische Umschaltung</value>
   </data>
@@ -308,6 +311,9 @@ Möchten Sie automatisch **Effekte deaktivieren**, um fortzufahren?</value>
   <data name="SABT_Title_Configuration" xml:space="preserve">
     <value>Konfiguration</value>
   </data>
+  <data name="SABT_Title_Developer" xml:space="preserve">
+    <value>Entwickler</value>
+  </data>
   <data name="SABT_Title_Troubleshooting" xml:space="preserve">
     <value>Problembehandlung</value>
   </data>
@@ -316,6 +322,9 @@ Möchten Sie automatisch **Effekte deaktivieren**, um fortzufahren?</value>
   </data>
   <data name="SABT_Tab_Configuration" xml:space="preserve">
     <value>Konfiguration</value>
+  </data>
+  <data name="SABT_Tab_Developer" xml:space="preserve">
+    <value>Entwickler</value>
   </data>
   <data name="SABT_Button_Shake" xml:space="preserve">
     <value>Schütteln</value>
@@ -573,6 +582,11 @@ Anschließend können Sie das Menü **Controls And Events** verwenden, um Ihre E
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
     <value>Wenn du das Gefühl hast, dass ein Riemen im Vergleich zu den anderen zu stark zieht, kannst du hier die Spannungsausgabe dieses Riemens verringern. Dies ist **nicht empfohlen**, da es normalerweise darauf hinweist, dass ein mechanisches Problem mit deinem Setup vorliegt, das behoben werden muss. Wenn du keine _Riemenrollen_ verwendest, solltest du deren Einsatz in Betracht ziehen, bevor du diese Einstellungen anpasst.</value>
+  </data>
+  <data name="SABT_Text_Developer" xml:space="preserve">
+    <value>Dieser Tab kann nur aufgerufen werden, indem **IsDeveloper: true** manuell in der JSON-Einstellungsdatei des Plugins festgelegt wird. Wenn Sie dies getan haben, geschieht dies in dem Bewusstsein, dass die Optionen in diesem Tab unerwartetes oder potenziell unsicheres Verhalten verursachen oder die Leistung des Plugins verringern können.
+
+Falls Sie dies nicht getan haben, schalten Sie den Schieberegler **Entwickleroptionen aktivieren** oben um, um den Tab auszublenden. Es wird außerdem empfohlen, die Schaltfläche **Einstellungen &amp; Profile zurücksetzen** auf dem ersten Tab zu verwenden.</value>
   </data>
   <data name="SABT_Text_Preferences" xml:space="preserve">
     <value>Diese allgemeinen Voreinstellungen gelten für alle Situationen, Spiele und Fahrzeugklassen. Stellen Sie sicher, dass diese korrekt sind, bevor Sie mit der Anpassung anderer Einstellungen fortfahren.</value>
