@@ -560,7 +560,7 @@
 
                                         <ContentControl Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource SettingStyle}">
                                             <StackPanel>
-                                                <local:SettingRangeSlider Grid.Column="0" Title="{SLoc SABT_Label_TemperatureThrottlingRange}" Unit="°C" Minimum="40" Maximum="80" Step="1" LeftValue="{Binding Settings.ReducedOutputTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" RightValue="{Binding Settings.StoppedOutputTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <local:SettingRangeSlider Grid.Column="0" Title="{SLoc SABT_Label_TemperatureThrottlingRange}" Unit="°C" Minimum="30" Maximum="80" Step="1" LeftValue="{Binding Settings.ReducedOutputTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" RightValue="{Binding Settings.StoppedOutputTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
@@ -805,7 +805,7 @@
                                             <StackPanel>
                                                 <Label Content="{SLoc SABT_Label_ShoulderBeltsGain}" Margin="-5,-5,0,0" FontWeight="Bold" />
                                                 <TextBlock LineHeight="20" TextWrapping="WrapWithOverflow" Margin="0,0,0,10">
-                                                        <local:MarkdownFormattedText Key="SABT_Text_WaistBeltsGain" />
+                                                        <local:MarkdownFormattedText Key="SABT_Text_ShoulderBeltsGain" />
                                                 </TextBlock>
                                                 <local:SettingSlider Title="{SLoc SABT_Label_Surge}" Unit="%" Minimum="0.0" Maximum="200.0" Step="0.5" Value="{Binding Settings.ShoulderSurgeGain, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Plugin.IsNotAutomaticallyTuning, UpdateSourceTrigger=PropertyChanged}" ShowCenter="True"  />
                                                 <local:SettingSlider Title="{SLoc SABT_Label_Sway}" Unit="%" Minimum="0.0" Maximum="200.0" Step="0.5" Value="{Binding Settings.ShoulderSwayGain, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Plugin.IsNotAutomaticallyTuning, UpdateSourceTrigger=PropertyChanged}" ShowCenter="True"  />

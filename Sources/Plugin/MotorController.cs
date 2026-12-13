@@ -52,7 +52,6 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasSingleLeftShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
-                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -69,7 +68,6 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasSingleRightShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
-                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -86,7 +84,6 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasPairedLeftShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
-                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -103,7 +100,6 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasPairedRightShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
-                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -120,7 +116,6 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasLeftWaist));
                     InvokePropertyChange(nameof(HasWaist));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
-                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -137,7 +132,6 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasRightWaist));
                     InvokePropertyChange(nameof(HasWaist));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
-                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -179,31 +173,6 @@ namespace User.ActiveBeltTensioner
                 );
             }
         }
-
-
-
-
-        /// <summary>Whether both waist belts and both shoulder belts are mapped, as required by the symmetric waist modes (which tension both waist belts together and follow the shoulder belt loads)</summary>
-        public bool HasCompleteWaistAndShoulder
-        {
-            get
-            {
-                return (
-                    _hasLeftWaist &&
-                    _hasRightWaist
-                ) && (
-                    _hasSingleLeftShoulder ||
-                    _hasPairedLeftShoulder
-                ) && (
-                    _hasSingleRightShoulder ||
-                    _hasPairedRightShoulder
-                );
-            }
-        }
-
-
-
-
 
         public bool HasAnyMappings
         {
@@ -645,7 +614,7 @@ namespace User.ActiveBeltTensioner
 
                     if (motor.IsConnected && motor.Mapping.Key != Motor.MotorMapping.Unused.Key)
                     {
-                        // Query Motor Status
+                        // Query Motor
                         if (currentTicks - _lastQueryTicks >= _motorQueryTicks)
                         {
                             motor.Query(true);
@@ -653,45 +622,65 @@ namespace User.ActiveBeltTensioner
                             _lastQueryTicks = currentTicks;
                         }
 
-                        // Apply Thermal Throttling
-                        int reductionRange = _plugin.Settings.StoppedOutputTemperature - _plugin.Settings.ReducedOutputTemperature;
-                        double outputReduction = 1.0;
+                        // Apply Thermal Throttling (Equally Across Motors)
+                        int reducedTemperature = _plugin.Settings.ReducedOutputTemperature;
+                        int stoppedTemperature = _plugin.Settings.StoppedOutputTemperature;
+                        double thermalMultiplier = 1.0;
 
-                        if (motor.Temperature >= _plugin.Settings.ReducedOutputTemperature)
+                        foreach (Motor otherMotor in Motors)
                         {
-                            motor.Status = Motor.MotorStatus.Overheating;
+                            byte? temperature = otherMotor.Temperature;
 
-                            double motorReduction = Math.Max(0.0, Math.Min(1.0,
-                                (_plugin.Settings.StoppedOutputTemperature - (motor.Temperature ?? 0)) / (double)reductionRange
-                            ));
+                            if (!otherMotor.IsConnected || otherMotor.Mapping.Key == Motor.MotorMapping.Unused.Key || !temperature.HasValue)
+                            {
+                                continue;
+                            }
 
-                            outputReduction = Math.Min(outputReduction, motorReduction);
+                            if (temperature.Value >= stoppedTemperature)
+                            {
+                                thermalMultiplier = 0.0;
+                            }
+                            else if (temperature.Value >= reducedTemperature)
+                            {
+                                thermalMultiplier = Math.Min(
+                                    thermalMultiplier,
+                                    (stoppedTemperature - temperature.Value) / (double)(stoppedTemperature - reducedTemperature)
+                                );
+                            }
                         }
 
-                        if (motor.Temperature >= _plugin.Settings.StoppedOutputTemperature)
+                        // Update Motor Status
+                        if (motor.Temperature >= stoppedTemperature)
                         {
                             motor.Status = Motor.MotorStatus.Overheated;
-
-                            outputReduction = 0.0;
+                        }
+                        else if (motor.Temperature >= reducedTemperature)
+                        {
+                            motor.Status = Motor.MotorStatus.Overheating;
+                        }
+                        else
+                        {
+                            motor.Status = Motor.MotorStatus.Connected;
                         }
 
                         // Map Torque Output
                         double motorTorque = 0.0;
+
                         if (motor.Mapping.Key == Motor.MotorMapping.LeftShoulder.Key)
                         {
-                            motorTorque = shoulderLeft * outputReduction;
+                            motorTorque = shoulderLeft * thermalMultiplier;
                         }
                         else if (motor.Mapping.Key == Motor.MotorMapping.RightShoulder.Key)
                         {
-                            motorTorque = shoulderRight * outputReduction;
+                            motorTorque = shoulderRight * thermalMultiplier;
                         }
                         else if (motor.Mapping.Key == Motor.MotorMapping.LeftWaist.Key)
                         {
-                            motorTorque = waistLeft * outputReduction;
+                            motorTorque = waistLeft * thermalMultiplier;
                         }
                         else if (motor.Mapping.Key == Motor.MotorMapping.RightWaist.Key)
                         {
-                            motorTorque = waistRight * outputReduction;
+                            motorTorque = waistRight * thermalMultiplier;
                         }
 
                         // Send Command

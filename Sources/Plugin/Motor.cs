@@ -478,7 +478,11 @@ namespace User.ActiveBeltTensioner
                     (isInTorqueMode && rx[1] != _torqueMode) ||     // Wrong Mode
                     (rx[6] >= 90) ||                                // Temperature Out Of Range
                     (rx[8] != 0x00)                                 // Error Code Present
-                ) { return false; }
+                )
+                {
+                    Temperature = null;
+                    return false;
+                }
 
                 Temperature = rx[6];
                 Angle = rx[7];

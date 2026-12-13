@@ -174,8 +174,8 @@ namespace User.ActiveBeltTensioner
                 acceleration.Z * PercentageToGain(_settings.ShoulderHeaveGain)
             );
 
-            double leftForceComponent = adjustedAcceleration.X + (adjustedAcceleration.Y * -1.0);
-            double rightForceComponent = adjustedAcceleration.X + (adjustedAcceleration.Y * 1.0);
+            double leftForceComponent = adjustedAcceleration.X - adjustedAcceleration.Y - adjustedAcceleration.Z;
+            double rightForceComponent = adjustedAcceleration.X + adjustedAcceleration.Y - adjustedAcceleration.Z;
 
             leftShoulderTarget = MapForceComponentToTension(Clamp(leftForceComponent, -1.0, 1.0));
             rightShoulderTarget = MapForceComponentToTension(Clamp(rightForceComponent, -1.0, 1.0));
