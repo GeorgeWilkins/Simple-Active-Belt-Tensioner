@@ -52,6 +52,7 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasSingleLeftShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
+                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -68,6 +69,7 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasSingleRightShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
+                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -84,6 +86,7 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasPairedLeftShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
+                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -100,6 +103,7 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasPairedRightShoulder));
                     InvokePropertyChange(nameof(HasShoulder));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
+                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -116,6 +120,7 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasLeftWaist));
                     InvokePropertyChange(nameof(HasWaist));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
+                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -132,6 +137,7 @@ namespace User.ActiveBeltTensioner
                     InvokePropertyChange(nameof(HasRightWaist));
                     InvokePropertyChange(nameof(HasWaist));
                     InvokePropertyChange(nameof(HasWaistAndShoulder));
+                    InvokePropertyChange(nameof(HasCompleteWaistAndShoulder));
                 }
             }
         }
@@ -173,6 +179,31 @@ namespace User.ActiveBeltTensioner
                 );
             }
         }
+
+
+
+
+        /// <summary>Whether both waist belts and both shoulder belts are mapped, as required by the symmetric waist modes (which tension both waist belts together and follow the shoulder belt loads)</summary>
+        public bool HasCompleteWaistAndShoulder
+        {
+            get
+            {
+                return (
+                    _hasLeftWaist &&
+                    _hasRightWaist
+                ) && (
+                    _hasSingleLeftShoulder ||
+                    _hasPairedLeftShoulder
+                ) && (
+                    _hasSingleRightShoulder ||
+                    _hasPairedRightShoulder
+                );
+            }
+        }
+
+
+
+
 
         public bool HasAnyMappings
         {

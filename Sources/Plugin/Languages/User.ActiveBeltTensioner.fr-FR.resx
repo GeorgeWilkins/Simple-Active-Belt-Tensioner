@@ -408,10 +408,11 @@ Voulez-vous **désactiver les effets** automatiquement pour continuer ?</value>
     <value>• De combien le dossier du siège est incliné vers l’arrière, par rapport à l’axe vertical de votre rig (perpendiculaire au sol)
 • Utilisé pour calculer comment les forces en jeu doivent être appliquées à vos ceintures</value>
   </data>
-  <data name="SABT_Text_Strengths" xml:space="preserve">
-    <value>• Ajustez ces valeurs **après tout le reste**, car elles devraient normalement être laissées à la valeur par défaut **100%**
-• Augmentez ou diminuez ces valeurs si un effet est trop faible ou trop fort selon vos préférences
-• Un ajustement incorrect de ces valeurs entraînera des effets écrêtés ou sursaturés</value>
+  <data name="SABT_Text_WaistBeltsGain" xml:space="preserve">
+    <value>Celles-ci amplifient (ou réduisent) les forces de jeu appliquées uniquement aux **ceintures abdominales**.</value>
+  </data>
+  <data name="SABT_Text_ShoulderBeltsGain" xml:space="preserve">
+    <value>Ces éléments amplifient (ou réduisent) les forces du jeu appliquées uniquement aux **ceintures d'épaule**.</value>
   </data>
   <data name="SABT_Text_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>• L'angle des ceintures abdominales (vu de côté), par rapport à l'axe vertical de votre rig (perpendiculaire au sol)
@@ -419,6 +420,12 @@ Voulez-vous **désactiver les effets** automatiquement pour continuer ?</value>
   </data>
   <data name="SABT_Label_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>Angle de la ceinture de taille</value>
+  </data>
+  <data name="SABT_Label_WaistBeltsGain" xml:space="preserve">
+    <value>Gain des ceintures</value>
+  </data>
+  <data name="SABT_Label_ShoulderBeltsGain" xml:space="preserve">
+    <value>Gain des ceintures d'épaule</value>
   </data>
   <data name="SABT_Text_Configuration" xml:space="preserve">
     <value>Vous pouvez associer n'importe quel moteur à n'importe quelle courroie. Ils n'ont pas besoin d'être dans un ordre spécifique et les connecteurs physiques que vous avez utilisés sur la carte de contrôle n'ont aucun impact sur l'association des courroies ou les identifiants numériques des moteurs. Les identifiants sont enregistrés sur les moteurs lors de leur première attribution et persisteront indéfiniment (sauf en cas de remplacement intentionnel).
@@ -581,7 +588,7 @@ Vous pouvez ensuite utiliser le menu **Controls And Events** pour attribuer vos 
 • **Auto-Tuning** sera automatiquement désactivé si un profil différent est sélectionné</value>
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
-    <value>Si vous avez l'impression qu'une courroie tire trop fort par rapport aux autres, vous pouvez réduire ici la tension appliquée par cette courroie. Cela **n'est pas recommandé**, car cela indique généralement un problème mécanique dans votre installation qui doit être résolu. Si vous n'utilisez pas de _galets de courroie_, envisagez d'en ajouter avant d'ajuster ces paramètres.</value>
+    <value>Si vous avez l'impression qu'une courroie tire trop fort par rapport aux autres, vous pouvez réduire la tension de sortie de cette courroie ici. Cela n'est **pas recommandé**, car cela indique généralement que vous avez un problème mécanique avec votre configuration qui doit être résolu, comme un blocage de poulie ou une friction excessive de la courroie. Essayez de résoudre ces problèmes avant d'ajuster ces paramètres.</value>
   </data>
   <data name="SABT_Text_Developer" xml:space="preserve">
     <value>Cet onglet n'est accessible qu'en définissant manuellement **IsDeveloper: true** dans le fichier JSON des paramètres du plugin. Si vous avez fait cela, c'est avec la compréhension que les options de cet onglet peuvent entraîner un comportement inattendu ou potentiellement dangereux, ou réduire les performances du plugin.
@@ -600,9 +607,9 @@ Définir ci-dessus une plage de bridage thermique appropriée peut protéger vos
 • À la **fin** de la plage de température sélectionnée, les moteurs seront désactivés pour éviter tout dommage</value>
   </data>
   <data name="SABT_Text_Telemetry" xml:space="preserve">
-    <value>• Ajustez ces plages **avant toute chose**, car elles contrôlent la correspondance globale des forces de télémétrie avec la tension de la ceinture
-• Utilisez **Auto-Tuning** pour les définir automatiquement, ou ajustez-les manuellement en observant les données de télémétrie tracées pendant une rediffusion
-• Celles-ci doivent être égales aux **forces maximales** que vous prévoyez que votre véhicule subisse en conditions de jeu normales</value>
+    <value>Nos moteurs ne sont pas assez puissants pour appliquer des forces _réalistes_ pour chaque type de véhicule possible. Il est donc nécessaire de définir, pour chaque **jeu** (et éventuellement chaque **classe de véhicule**), à quelles valeurs rapportées en **m/s²** nos moteurs doivent atteindre leur couple maximal. Les valeurs par défaut sont raisonnables pour la plupart des jeux de course, mais vous pouvez déterminer les valeurs adaptées à votre jeu et à votre véhicule spécifiques en conduisant et en observant le graphique ci-dessus. Vous pouvez également utiliser la fonctionnalité **Réglage automatique** pour définir ces valeurs automatiquement, en fonction des valeurs de télémétrie observées :
+• Si ces valeurs sont réglées de manière _trop étroite_, cela entraînera un **écrêtage**, où la télémétrie du jeu rapporte des forces en dehors de notre plage définie et où nos moteurs délivrent en permanence **100 %** de leur couple disponible, plutôt que des transitions fluides sur toute leur plage de fonctionnement
+• Si ces valeurs sont réglées de manière _trop large_, cela entraînera un rendu moteur **faible** et **peu détaillé**, car ils n'utiliseront pas pleinement leur couple disponible</value>
   </data>
   <data name="SABT_Text_Smoothing" xml:space="preserve">
     <value>• Applique un effet de lissage à toute la sortie de tension
@@ -620,17 +627,17 @@ Définir ci-dessus une plage de bridage thermique appropriée peut protéger vos
   <data name="SABT_Label_ExternalControl" xml:space="preserve">
     <value>Commandes externes</value>
   </data>
-  <data name="SABT_Label_LeftWaistStrength" xml:space="preserve">
-    <value>Force de la taille gauche</value>
+  <data name="SABT_Label_LeftWaist" xml:space="preserve">
+    <value>Taille gauche</value>
   </data>
-  <data name="SABT_Label_RightWaistStrength" xml:space="preserve">
-    <value>Force de la taille droite</value>
+  <data name="SABT_Label_RightWaist" xml:space="preserve">
+    <value>Taille droite</value>
   </data>
-  <data name="SABT_Label_LeftShoulderStrength" xml:space="preserve">
-    <value>Force de l’épaule gauche</value>
+  <data name="SABT_Label_LeftShoulder" xml:space="preserve">
+    <value>Épaule gauche</value>
   </data>
-  <data name="SABT_Label_RightShoulderStrength" xml:space="preserve">
-    <value>Force de l'épaule droite</value>
+  <data name="SABT_Label_RightShoulder" xml:space="preserve">
+    <value>Épaule droite</value>
   </data>
   <data name="SABT_Label_Mapping" xml:space="preserve">
     <value>Mappage</value>
@@ -650,14 +657,8 @@ Définir ci-dessus une plage de bridage thermique appropriée peut protéger vos
   <data name="SABT_Label_Status" xml:space="preserve">
     <value>Statut</value>
   </data>
-  <data name="SABT_Label_SurgeStrength" xml:space="preserve">
-    <value>Intensité de poussée (Accélération et freinage)</value>
-  </data>
-  <data name="SABT_Label_SwayStrength" xml:space="preserve">
-    <value>Intensité du roulis (virage)</value>
-  </data>
-  <data name="SABT_Label_HeaveStrength" xml:space="preserve">
-    <value>Intensité du déplacement vertical (bosses &amp; sauts)</value>
+  <data name="SABT_Label_Sway" xml:space="preserve">
+    <value>Balancement (virage)</value>
   </data>
   <data name="SABT_Label_SerialPort" xml:space="preserve">
     <value>Port série</value>
@@ -665,11 +666,8 @@ Définir ci-dessus une plage de bridage thermique appropriée peut protéger vos
   <data name="SABT_Label_Engine" xml:space="preserve">
     <value>Régime Moteur</value>
   </data>
-  <data name="SABT_Label_SurgeLimits" xml:space="preserve">
-    <value>Limites de variation (accélération et freinage)</value>
-  </data>
-  <data name="SABT_Label_SwayLimits" xml:space="preserve">
-    <value>Limites Sway (Virage)</value>
+  <data name="SABT_Label_Surge" xml:space="preserve">
+    <value>À-coup (Accélération et freinage)</value>
   </data>
   <data name="SABT_Label_TemperatureThrottlingRange" xml:space="preserve">
     <value>Plage de Bridage Thermique</value>
@@ -677,8 +675,8 @@ Définir ci-dessus une plage de bridage thermique appropriée peut protéger vos
   <data name="SABT_Label_Temperatures" xml:space="preserve">
     <value>Températures</value>
   </data>
-  <data name="SABT_Label_HeaveLimits" xml:space="preserve">
-    <value>Limites de débattement (Bosses &amp; Sauts)</value>
+  <data name="SABT_Label_Heave" xml:space="preserve">
+    <value>Gondolement (bosses et sauts)</value>
   </data>
   <data name="SABT_Label_SmoothingFactor" xml:space="preserve">
     <value>Facteur de Lissage</value>

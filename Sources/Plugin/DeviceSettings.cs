@@ -311,50 +311,98 @@ namespace User.ActiveBeltTensioner
             get { return _waistBeltDegreesFromVertical * (Math.PI / 180.0); }
         }
 
-        private double _surgeStrength = 100.0;
-        public double SurgeStrength
+        private double _waistSurgeGain = 100.0;
+        public double WaistSurgeGain
         {
-            get { return _surgeStrength; }
+            get { return _waistSurgeGain; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(200.0, value));
 
-                if (Math.Abs(_surgeStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_waistSurgeGain - clampedValue) > double.Epsilon)
                 {
-                    _surgeStrength = clampedValue;
-                    InvokePropertyChange(nameof(SurgeStrength));
+                    _waistSurgeGain = clampedValue;
+                    InvokePropertyChange(nameof(WaistSurgeGain));
                 }
             }
         }
 
-        private double _swayStrength = 100.0;
-        public double SwayStrength
+        private double _waistSwayGain = 100.0;
+        public double WaistSwayGain
         {
-            get { return _swayStrength; }
+            get { return _waistSwayGain; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(200.0, value));
 
-                if (Math.Abs(_swayStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_waistSwayGain - clampedValue) > double.Epsilon)
                 {
-                    _swayStrength = clampedValue;
-                    InvokePropertyChange(nameof(SwayStrength));
+                    _waistSwayGain = clampedValue;
+                    InvokePropertyChange(nameof(WaistSwayGain));
                 }
             }
         }
 
-        private double _heaveStrength = 100.0;
-        public double HeaveStrength
+        private double _waistHeaveGain = 100.0;
+        public double WaistHeaveGain
         {
-            get { return _heaveStrength; }
+            get { return _waistHeaveGain; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(200.0, value));
 
-                if (Math.Abs(_heaveStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_waistHeaveGain - clampedValue) > double.Epsilon)
                 {
-                    _heaveStrength = clampedValue;
-                    InvokePropertyChange(nameof(HeaveStrength));
+                    _waistHeaveGain = clampedValue;
+                    InvokePropertyChange(nameof(WaistHeaveGain));
+                }
+            }
+        }
+
+        private double _shoulderSurgeGain = 100.0;
+        public double ShoulderSurgeGain
+        {
+            get { return _shoulderSurgeGain; }
+            set
+            {
+                double clampedValue = Math.Max(0.0, Math.Min(200.0, value));
+
+                if (Math.Abs(_shoulderSurgeGain - clampedValue) > double.Epsilon)
+                {
+                    _shoulderSurgeGain = clampedValue;
+                    InvokePropertyChange(nameof(ShoulderSurgeGain));
+                }
+            }
+        }
+
+        private double _shoulderSwayGain = 100.0;
+        public double ShoulderSwayGain
+        {
+            get { return _shoulderSwayGain; }
+            set
+            {
+                double clampedValue = Math.Max(0.0, Math.Min(200.0, value));
+
+                if (Math.Abs(_shoulderSwayGain - clampedValue) > double.Epsilon)
+                {
+                    _shoulderSwayGain = clampedValue;
+                    InvokePropertyChange(nameof(ShoulderSwayGain));
+                }
+            }
+        }
+
+        private double _shoulderHeaveGain = 100.0;
+        public double ShoulderHeaveGain
+        {
+            get { return _shoulderHeaveGain; }
+            set
+            {
+                double clampedValue = Math.Max(0.0, Math.Min(200.0, value));
+
+                if (Math.Abs(_shoulderHeaveGain - clampedValue) > double.Epsilon)
+                {
+                    _shoulderHeaveGain = clampedValue;
+                    InvokePropertyChange(nameof(ShoulderHeaveGain));
                 }
             }
         }
@@ -480,62 +528,62 @@ namespace User.ActiveBeltTensioner
             }
         }
 
-        private double _leftWaistStrength = 100.0;
-        public double LeftWaistStrength
+        private double _leftWaistBias = 100.0;
+        public double LeftWaistBias
         {
-            get { return _leftWaistStrength; }
+            get { return _leftWaistBias; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(100.0, value));
-                if (Math.Abs(_leftWaistStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_leftWaistBias - clampedValue) > double.Epsilon)
                 {
-                    _leftWaistStrength = clampedValue;
-                    InvokePropertyChange(nameof(LeftWaistStrength));
+                    _leftWaistBias = clampedValue;
+                    InvokePropertyChange(nameof(LeftWaistBias));
                 }
             }
         }
 
-        private double _rightWaistStrength = 100.0;
-        public double RightWaistStrength
+        private double _rightWaistBias = 100.0;
+        public double RightWaistBias
         {
-            get { return _rightWaistStrength; }
+            get { return _rightWaistBias; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(100.0, value));
-                if (Math.Abs(_rightWaistStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_rightWaistBias - clampedValue) > double.Epsilon)
                 {
-                    _rightWaistStrength = clampedValue;
-                    InvokePropertyChange(nameof(RightWaistStrength));
+                    _rightWaistBias = clampedValue;
+                    InvokePropertyChange(nameof(RightWaistBias));
                 }
             }
         }
 
-        private double _leftShoulderStrength = 100.0;
-        public double LeftShoulderStrength
+        private double _leftShoulderBias = 100.0;
+        public double LeftShoulderBias
         {
-            get { return _leftShoulderStrength; }
+            get { return _leftShoulderBias; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(100.0, value));
-                if (Math.Abs(_leftShoulderStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_leftShoulderBias - clampedValue) > double.Epsilon)
                 {
-                    _leftShoulderStrength = clampedValue;
-                    InvokePropertyChange(nameof(LeftShoulderStrength));
+                    _leftShoulderBias = clampedValue;
+                    InvokePropertyChange(nameof(LeftShoulderBias));
                 }
             }
         }
 
-        private double _rightShoulderStrength = 100.0;
-        public double RightShoulderStrength
+        private double _rightShoulderBias = 100.0;
+        public double RightShoulderBias
         {
-            get { return _rightShoulderStrength; }
+            get { return _rightShoulderBias; }
             set
             {
                 double clampedValue = Math.Max(0.0, Math.Min(100.0, value));
-                if (Math.Abs(_rightShoulderStrength - clampedValue) > double.Epsilon)
+                if (Math.Abs(_rightShoulderBias - clampedValue) > double.Epsilon)
                 {
-                    _rightShoulderStrength = clampedValue;
-                    InvokePropertyChange(nameof(RightShoulderStrength));
+                    _rightShoulderBias = clampedValue;
+                    InvokePropertyChange(nameof(RightShoulderBias));
                 }
             }
         }
@@ -765,9 +813,12 @@ namespace User.ActiveBeltTensioner
             MaximumSway = profile.MaximumSway;
             MinimumHeave = profile.MinimumHeave;
             MaximumHeave = profile.MaximumHeave;
-            SurgeStrength = profile.SurgeStrength;
-            SwayStrength = profile.SwayStrength;
-            HeaveStrength = profile.HeaveStrength;
+            WaistSurgeGain = profile.WaistSurgeGain;
+            WaistSwayGain = profile.WaistSwayGain;
+            WaistHeaveGain = profile.WaistHeaveGain;
+            ShoulderSurgeGain = profile.ShoulderSurgeGain;
+            ShoulderSwayGain = profile.ShoulderSwayGain;
+            ShoulderHeaveGain = profile.ShoulderHeaveGain;
             SurgeInverted = profile.SurgeInverted;
             SwayInverted = profile.SwayInverted;
             HeaveInverted = profile.HeaveInverted;
@@ -957,9 +1008,12 @@ namespace User.ActiveBeltTensioner
         public double MaximumSway { get; set; }
         public double MinimumHeave { get; set; }
         public double MaximumHeave { get; set; }
-        public double SurgeStrength { get; set; }
-        public double SwayStrength { get; set; }
-        public double HeaveStrength { get; set; }
+        public double WaistSurgeGain { get; set; }
+        public double WaistSwayGain { get; set; }
+        public double WaistHeaveGain { get; set; }
+        public double ShoulderSurgeGain { get; set; }
+        public double ShoulderSwayGain { get; set; }
+        public double ShoulderHeaveGain { get; set; }
         public bool SurgeInverted { get; set; }
         public bool SwayInverted { get; set; }
         public bool HeaveInverted { get; set; }
@@ -1021,9 +1075,12 @@ namespace User.ActiveBeltTensioner
                 MaximumSway = settings.MaximumSway,
                 MinimumHeave = settings.MinimumHeave,
                 MaximumHeave = settings.MaximumHeave,
-                SurgeStrength = settings.SurgeStrength,
-                SwayStrength = settings.SwayStrength,
-                HeaveStrength = settings.HeaveStrength,
+                WaistSurgeGain = settings.WaistSurgeGain,
+                WaistSwayGain = settings.WaistSwayGain,
+                WaistHeaveGain = settings.WaistHeaveGain,
+                ShoulderSurgeGain = settings.ShoulderSurgeGain,
+                ShoulderSwayGain = settings.ShoulderSwayGain,
+                ShoulderHeaveGain = settings.ShoulderHeaveGain,
                 SurgeInverted = settings.SurgeInverted,
                 SwayInverted = settings.SwayInverted,
                 HeaveInverted = settings.HeaveInverted,
@@ -1047,9 +1104,12 @@ namespace User.ActiveBeltTensioner
                 MaximumSway = this.MaximumSway,
                 MinimumHeave = this.MinimumHeave,
                 MaximumHeave = this.MaximumHeave,
-                SurgeStrength = this.SurgeStrength,
-                SwayStrength = this.SwayStrength,
-                HeaveStrength = this.HeaveStrength,
+                WaistSurgeGain = this.WaistSurgeGain,
+                WaistSwayGain = this.WaistSwayGain,
+                WaistHeaveGain = this.WaistHeaveGain,
+                ShoulderSurgeGain = this.ShoulderSurgeGain,
+                ShoulderSwayGain = this.ShoulderSwayGain,
+                ShoulderHeaveGain = this.ShoulderHeaveGain,
                 SurgeInverted = this.SurgeInverted,
                 SwayInverted = this.SwayInverted,
                 HeaveInverted = this.HeaveInverted,

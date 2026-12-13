@@ -191,9 +191,9 @@ namespace User.ActiveBeltTensioner
                             Settings.MinimumHeave = -20;
                             Settings.MaximumHeave = 40;
 
-                            Settings.SurgeStrength = 100;
-                            Settings.SwayStrength = 100;
-                            Settings.HeaveStrength = 100;
+                            Settings.ShoulderSurgeGain = 100;
+                            Settings.ShoulderSwayGain = 100;
+                            Settings.ShoulderHeaveGain = 100;
 
                             IsEnabled = false;
                         }
@@ -485,10 +485,16 @@ namespace User.ActiveBeltTensioner
 
             if (
                 e.PropertyName == nameof(Settings.UpshiftingModifiers) ||
-                e.PropertyName == nameof(Settings.LeftWaistStrength) ||
-                e.PropertyName == nameof(Settings.RightWaistStrength) ||
-                e.PropertyName == nameof(Settings.LeftShoulderStrength) ||
-                e.PropertyName == nameof(Settings.RightShoulderStrength) ||
+                e.PropertyName == nameof(Settings.LeftWaistBias) ||
+                e.PropertyName == nameof(Settings.RightWaistBias) ||
+                e.PropertyName == nameof(Settings.LeftShoulderBias) ||
+                e.PropertyName == nameof(Settings.RightShoulderBias) ||
+                e.PropertyName == nameof(Settings.WaistSurgeGain) ||
+                e.PropertyName == nameof(Settings.WaistSwayGain) ||
+                e.PropertyName == nameof(Settings.WaistHeaveGain) ||
+                e.PropertyName == nameof(Settings.ShoulderSurgeGain) ||
+                e.PropertyName == nameof(Settings.ShoulderSwayGain) ||
+                e.PropertyName == nameof(Settings.ShoulderHeaveGain) ||
                 e.PropertyName == nameof(Settings.EngineStrength) ||
                 e.PropertyName == nameof(Settings.UpshiftingStrength)
             )
@@ -927,10 +933,11 @@ namespace User.ActiveBeltTensioner
         private LineSeries _surgeSeries;
         private LineSeries _swaySeries;
         private LineSeries _heaveSeries;
+
         private LineSeries _leftWaistSeries;
         private LineSeries _leftShoulderSeries;
-        private LineSeries _rightWaistSeries;
         private LineSeries _rightShoulderSeries;
+        private LineSeries _rightWaistSeries;
 
         private LineAnnotation _surgeMinimumAnnotation;
         private LineAnnotation _surgeMaximumAnnotation;
@@ -941,9 +948,9 @@ namespace User.ActiveBeltTensioner
 
         private LineAnnotation _targetDividerAnnotation;
         private RectangleAnnotation _leftWaistBarAnnotation;
-        private RectangleAnnotation _rightWaistBarAnnotation;
         private RectangleAnnotation _leftShoulderBarAnnotation;
         private RectangleAnnotation _rightShoulderBarAnnotation;
+        private RectangleAnnotation _rightWaistBarAnnotation;
 
         private LinearAxis _accelerationAxis;
         private LinearAxis _timeAxis;
@@ -1060,10 +1067,10 @@ namespace User.ActiveBeltTensioner
             _heaveMinimumAnnotation = AddThresholdLine(yellow);
             _heaveMaximumAnnotation = AddThresholdLine(yellow);
 
-            _leftWaistSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_LeftWaistTorque"), darkerBlue);
-            _rightWaistSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_RightWaistTorque"), darkerBlue);
+            _leftWaistSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_LeftWaistTorque"), lighterBlue);
             _leftShoulderSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_LeftShoulderTorque"), lighterBlue);
-            _rightShoulderSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_RightShoulderTorque"), lighterBlue);
+            _rightShoulderSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_RightShoulderTorque"), darkerBlue);
+            _rightWaistSeries = AddTelemetryLine(_torqueAxisKey, SLoc.GetValue("SABT_Legend_RightWaistTorque"), darkerBlue);
 
             _targetDividerAnnotation = new LineAnnotation
             {
@@ -1121,9 +1128,9 @@ namespace User.ActiveBeltTensioner
 
             TelemetryGraphModel.Annotations.Add(_targetDividerAnnotation);
             TelemetryGraphModel.Annotations.Add(_leftWaistBarAnnotation);
-            TelemetryGraphModel.Annotations.Add(_rightWaistBarAnnotation);
             TelemetryGraphModel.Annotations.Add(_leftShoulderBarAnnotation);
             TelemetryGraphModel.Annotations.Add(_rightShoulderBarAnnotation);
+            TelemetryGraphModel.Annotations.Add(_rightWaistBarAnnotation);
 
             UpdateTelemetryGraphFilters();
         }
@@ -1160,13 +1167,10 @@ namespace User.ActiveBeltTensioner
                 ToggleThresholdlLine(_heaveMinimumAnnotation, Settings.ShowHeavePlot);
                 ToggleThresholdlLine(_heaveMaximumAnnotation, Settings.ShowHeavePlot);
             }
+
             if (_leftWaistSeries != null)
             {
                 _leftWaistSeries.IsVisible = Settings.ShowTorquePlot;
-            }
-            if (_rightWaistSeries != null)
-            {
-                _rightWaistSeries.IsVisible = Settings.ShowTorquePlot;
             }
             if (_leftShoulderSeries != null)
             {
@@ -1175,6 +1179,10 @@ namespace User.ActiveBeltTensioner
             if (_rightShoulderSeries != null)
             {
                 _rightShoulderSeries.IsVisible = Settings.ShowTorquePlot;
+            }
+            if (_rightWaistSeries != null)
+            {
+                _rightWaistSeries.IsVisible = Settings.ShowTorquePlot;
             }
 
             TelemetryGraphModel.InvalidatePlot(true);
@@ -1190,40 +1198,42 @@ namespace User.ActiveBeltTensioner
             _surgeSeries.Points.Add(new DataPoint(x, telemetrySnapshot.Surge));
             _swaySeries.Points.Add(new DataPoint(x, telemetrySnapshot.Sway));
             _heaveSeries.Points.Add(new DataPoint(x, telemetrySnapshot.Heave));
+
             _leftWaistSeries.Points.Add(new DataPoint(x, leftwaistTorque * 100));
-            _rightWaistSeries.Points.Add(new DataPoint(x, rightwaistTorque * 100));
             _leftShoulderSeries.Points.Add(new DataPoint(x, leftShoulderTorque * 100));
             _rightShoulderSeries.Points.Add(new DataPoint(x, rightShoulderTorque * 100));
+            _rightWaistSeries.Points.Add(new DataPoint(x, rightwaistTorque * 100));
 
             if (_surgeSeries.Points.Count > _maximumPlotPoints)
             {
                 _surgeSeries.Points.RemoveAt(0);
                 _swaySeries.Points.RemoveAt(0);
                 _heaveSeries.Points.RemoveAt(0);
+
                 _leftWaistSeries.Points.RemoveAt(0);
-                _rightWaistSeries.Points.RemoveAt(0);
                 _leftShoulderSeries.Points.RemoveAt(0);
                 _rightShoulderSeries.Points.RemoveAt(0);
+                _rightWaistSeries.Points.RemoveAt(0);
             }
 
             double leftWaistTorqueClamped = ClampTo(leftwaistTorque, 0.0, 1.0);
-            double rightWaistTorqueClamped = ClampTo(rightwaistTorque, 0.0, 1.0);
             double leftShoulderTorqueClamped = ClampTo(leftShoulderTorque, 0.0, 1.0);
             double rightShoulderTorqueClamped = ClampTo(rightShoulderTorque, 0.0, 1.0);
+            double rightWaistTorqueClamped = ClampTo(rightwaistTorque, 0.0, 1.0);
 
             double graphHeight = _accelerationAxis.Maximum - _accelerationAxis.Minimum;
 
             _leftWaistBarAnnotation.MinimumY = _accelerationAxis.Minimum;
             _leftWaistBarAnnotation.MaximumY = _accelerationAxis.Minimum + (leftWaistTorqueClamped * graphHeight);
 
-            _rightWaistBarAnnotation.MinimumY = _accelerationAxis.Minimum;
-            _rightWaistBarAnnotation.MaximumY = _accelerationAxis.Minimum + (rightWaistTorqueClamped * graphHeight);
-
             _leftShoulderBarAnnotation.MinimumY = _accelerationAxis.Minimum;
             _leftShoulderBarAnnotation.MaximumY = _accelerationAxis.Minimum + (leftShoulderTorqueClamped * graphHeight);
 
             _rightShoulderBarAnnotation.MinimumY = _accelerationAxis.Minimum;
             _rightShoulderBarAnnotation.MaximumY = _accelerationAxis.Minimum + (rightShoulderTorqueClamped * graphHeight);
+
+            _rightWaistBarAnnotation.MinimumY = _accelerationAxis.Minimum;
+            _rightWaistBarAnnotation.MaximumY = _accelerationAxis.Minimum + (rightWaistTorqueClamped * graphHeight);
 
             RedrawGraph();
         }

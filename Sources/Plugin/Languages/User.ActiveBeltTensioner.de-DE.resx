@@ -408,10 +408,11 @@ Möchten Sie automatisch **Effekte deaktivieren**, um fortzufahren?</value>
     <value>• Wie weit die Rückenlehne des Sitzes nach hinten geneigt ist, relativ zur vertikalen Achse deines Rigs (senkrecht zum Boden)
 • Wird verwendet, um zu berechnen, wie In-Game-Kräfte auf deine Gurte angewendet werden sollen</value>
   </data>
-  <data name="SABT_Text_Strengths" xml:space="preserve">
-    <value>• Passe diese Werte **nach allem anderen** an, da sie normalerweise auf dem Standardwert **100%** belassen werden sollten
-• Erhöhe oder verringere diese Werte, wenn ein Effekt für deine Vorlieben zu schwach oder zu stark ist
-• Eine unsachgemäße Anpassung dieser Werte führt zu abgeschnittenen oder übersättigten Effekten</value>
+  <data name="SABT_Text_WaistBeltsGain" xml:space="preserve">
+    <value>Diese verstärken (oder verringern) die Spielkräfte, die nur auf die **Bauchgurte** wirken.</value>
+  </data>
+  <data name="SABT_Text_ShoulderBeltsGain" xml:space="preserve">
+    <value>Diese verstärken (oder verringern) die Spielkräfte, die nur auf die **Schultergurte** wirken.</value>
   </data>
   <data name="SABT_Text_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>• Der Winkel der Beckengurte (von der Seite betrachtet) relativ zur vertikalen Achse Ihres Rigs (senkrecht zum Boden)
@@ -419,6 +420,12 @@ Möchten Sie automatisch **Effekte deaktivieren**, um fortzufahren?</value>
   </data>
   <data name="SABT_Label_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>Hüftgurtwinkel</value>
+  </data>
+  <data name="SABT_Label_WaistBeltsGain" xml:space="preserve">
+    <value>Taillengurt-Gewinn</value>
+  </data>
+  <data name="SABT_Label_ShoulderBeltsGain" xml:space="preserve">
+    <value>Schultergurte Gewinn</value>
   </data>
   <data name="SABT_Text_Configuration" xml:space="preserve">
     <value>Sie können jeden Motor jedem Riemen zuordnen. Sie müssen sich nicht in einer bestimmten Reihenfolge befinden, und die physischen Anschlüsse, die Sie auf der Controller-Platine verwendet haben, haben keinen Einfluss auf die Riemenzuordnung oder die numerischen Motorkennungen. Die Kennungen werden auf den Motoren gespeichert, wenn Sie sie erstmals zuweisen, und bleiben unbegrenzt erhalten (sofern sie nicht absichtlich überschrieben werden).
@@ -581,7 +588,7 @@ Anschließend können Sie das Menü **Controls And Events** verwenden, um Ihre E
 • **Auto-Tuning** wird automatisch deaktiviert, wenn ein anderes Profil ausgewählt wird</value>
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
-    <value>Wenn du das Gefühl hast, dass ein Riemen im Vergleich zu den anderen zu stark zieht, kannst du hier die Spannungsausgabe dieses Riemens verringern. Dies ist **nicht empfohlen**, da es normalerweise darauf hinweist, dass ein mechanisches Problem mit deinem Setup vorliegt, das behoben werden muss. Wenn du keine _Riemenrollen_ verwendest, solltest du deren Einsatz in Betracht ziehen, bevor du diese Einstellungen anpasst.</value>
+    <value>Wenn du das Gefühl hast, dass ein Riemen im Vergleich zu den anderen zu stark zieht, kannst du hier die Spannungsausgabe dieses Riemens verringern. Dies ist **nicht empfohlen**, da es in der Regel auf ein mechanisches Problem mit deinem Aufbau hinweist, das behoben werden muss, wie z. B. eine klemmende Riemenscheibe oder übermäßige Riemenreibung. Versuche, solche Probleme zu beheben, bevor du diese Einstellungen anpasst.</value>
   </data>
   <data name="SABT_Text_Developer" xml:space="preserve">
     <value>Dieser Tab kann nur aufgerufen werden, indem **IsDeveloper: true** manuell in der JSON-Einstellungsdatei des Plugins festgelegt wird. Wenn Sie dies getan haben, geschieht dies in dem Bewusstsein, dass die Optionen in diesem Tab unerwartetes oder potenziell unsicheres Verhalten verursachen oder die Leistung des Plugins verringern können.
@@ -600,9 +607,9 @@ Wenn Sie oben einen geeigneten Bereich für die thermische Drosselung festlegen,
 • Am **Ende** des ausgewählten Temperaturbereichs werden die Motoren deaktiviert, um Schäden zu verhindern</value>
   </data>
   <data name="SABT_Text_Telemetry" xml:space="preserve">
-    <value>• Passen Sie diese Bereiche **vor allem anderen** an, da sie die gesamte Zuordnung von Telemetriekräften zur Gurtspannung steuern
-• Verwenden Sie **Auto-Tuning**, um diese automatisch festzulegen, oder passen Sie sie manuell an, indem Sie während einer Wiederholung grafisch dargestellte Telemetriedaten beobachten
-• Diese sollten den **maximalen Kräften** entsprechen, denen Ihr Fahrzeug bei normalem Gameplay voraussichtlich ausgesetzt ist</value>
+    <value>Unsere Motoren sind nicht stark genug, um für jeden möglichen Fahrzeugtyp _realistische_ Kräfte aufzubringen. Daher müssen wir für jedes **Spiel** (und optional jede **Fahrzeugklasse**) festlegen, bei welchen gemeldeten **m/s²**-Werten unsere Motoren das maximale Drehmoment erreichen sollen. Die Standardwerte sind für die meisten Rennspiele angemessen, aber Sie können durch Herumfahren und Beobachten des obigen Diagramms herausfinden, welche Werte für Ihr spezifisches Spiel und Fahrzeug angemessen sind. Sie können diese Werte auch automatisch über die Funktion **Auto-Tuning** basierend auf beobachteten Telemetriewerten festlegen lassen:
+• Werden diese Werte **zu eng** eingestellt, kommt es zum **Clipping**, bei dem die Spiel-Telemetrie Kräfte außerhalb unseres definierten Bereichs meldet und unsere Motoren ständig **100%** ihres verfügbaren Drehmoments ausgeben, anstatt reibungslos durch ihren gesamten Betriebsbereich zu übergehen
+• Werden diese Werte **zu weit** eingestellt, führt dies zu **schwacher** und **undetaillierter** Motorausgabe, da sie ihr verfügbares Drehmoment nicht voll ausnutzen</value>
   </data>
   <data name="SABT_Text_Smoothing" xml:space="preserve">
     <value>• Wendet auf die gesamte Spannungsausgabe einen Glättungseffekt an
@@ -620,17 +627,17 @@ Wenn Sie oben einen geeigneten Bereich für die thermische Drosselung festlegen,
   <data name="SABT_Label_ExternalControl" xml:space="preserve">
     <value>Externe Steuerelemente</value>
   </data>
-  <data name="SABT_Label_LeftWaistStrength" xml:space="preserve">
-    <value>Kraft der linken Taille</value>
+  <data name="SABT_Label_LeftWaist" xml:space="preserve">
+    <value>Linke Taille</value>
   </data>
-  <data name="SABT_Label_RightWaistStrength" xml:space="preserve">
-    <value>Kraft der rechten Taille</value>
+  <data name="SABT_Label_RightWaist" xml:space="preserve">
+    <value>Rechte Taille</value>
   </data>
-  <data name="SABT_Label_LeftShoulderStrength" xml:space="preserve">
-    <value>Kraft der linken Schulter</value>
+  <data name="SABT_Label_LeftShoulder" xml:space="preserve">
+    <value>Linke Schulter</value>
   </data>
-  <data name="SABT_Label_RightShoulderStrength" xml:space="preserve">
-    <value>Kraft der rechten Schulter</value>
+  <data name="SABT_Label_RightShoulder" xml:space="preserve">
+    <value>Rechte Schulter</value>
   </data>
   <data name="SABT_Label_Mapping" xml:space="preserve">
     <value>Zuordnung</value>
@@ -650,14 +657,8 @@ Wenn Sie oben einen geeigneten Bereich für die thermische Drosselung festlegen,
   <data name="SABT_Label_Status" xml:space="preserve">
     <value>Status</value>
   </data>
-  <data name="SABT_Label_SurgeStrength" xml:space="preserve">
-    <value>Schubstärke (Beschleunigung &amp; Bremsen)</value>
-  </data>
-  <data name="SABT_Label_SwayStrength" xml:space="preserve">
-    <value>Wankstärke (Kurvenfahrt)</value>
-  </data>
-  <data name="SABT_Label_HeaveStrength" xml:space="preserve">
-    <value>Heave-Stärke (Unebenheiten &amp; Sprünge)</value>
+  <data name="SABT_Label_Sway" xml:space="preserve">
+    <value>Seitenneigung (Kurvenfahrt)</value>
   </data>
   <data name="SABT_Label_SerialPort" xml:space="preserve">
     <value>Serieller Anschluss</value>
@@ -665,11 +666,8 @@ Wenn Sie oben einen geeigneten Bereich für die thermische Drosselung festlegen,
   <data name="SABT_Label_Engine" xml:space="preserve">
     <value>Motordrehzahl</value>
   </data>
-  <data name="SABT_Label_SurgeLimits" xml:space="preserve">
-    <value>Grenzwerte (Beschleunigung &amp; Bremsen)</value>
-  </data>
-  <data name="SABT_Label_SwayLimits" xml:space="preserve">
-    <value>Sway-Grenzen (Kurvenfahrt)</value>
+  <data name="SABT_Label_Surge" xml:space="preserve">
+    <value>Schub (Beschleunigung &amp; Bremsen)</value>
   </data>
   <data name="SABT_Label_TemperatureThrottlingRange" xml:space="preserve">
     <value>Temperatur-Drosselbereich</value>
@@ -677,8 +675,8 @@ Wenn Sie oben einen geeigneten Bereich für die thermische Drosselung festlegen,
   <data name="SABT_Label_Temperatures" xml:space="preserve">
     <value>Temperaturen</value>
   </data>
-  <data name="SABT_Label_HeaveLimits" xml:space="preserve">
-    <value>Hubgrenzen (Bodenwellen &amp; Sprünge)</value>
+  <data name="SABT_Label_Heave" xml:space="preserve">
+    <value>Bodenwellen (Buckel &amp; Sprünge)</value>
   </data>
   <data name="SABT_Label_SmoothingFactor" xml:space="preserve">
     <value>Glättungsfaktor</value>
