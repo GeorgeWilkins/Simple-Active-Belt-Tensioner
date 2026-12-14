@@ -196,8 +196,8 @@ namespace User.ActiveBeltTensioner
             double leftBeltSin = Math.Sin(_leftWaist.RadiansFromVertical);
             double rightBeltSin = Math.Sin(_rightWaist.RadiansFromVertical);
 
-            double leftSurgeComponent = -adjustedAcceleration.X * Math.Abs(leftBeltSin);
-            double rightSurgeComponent = -adjustedAcceleration.X * Math.Abs(rightBeltSin);
+            double leftSurgeComponent = adjustedAcceleration.X * Math.Abs(leftBeltSin);
+            double rightSurgeComponent = adjustedAcceleration.X * Math.Abs(rightBeltSin);
 
             double leftSwayComponent = 0.0;
             double rightSwayComponent = 0.0;
