@@ -408,10 +408,11 @@ Would you like to automatically **disable effects** to proceed?</value>
     <value>• How far the seat's back is angled backwards, relative to your rig's vertical axis (perpendicular to the floor)
 • Used to calculate how in-game forces should be applied to your belts</value>
   </data>
-  <data name="SABT_Text_Strengths" xml:space="preserve">
-    <value>• Adjust these values **after everything else**, as they should normally be left at the default **100%**
-• Increase or decrease these values if an effect is too weak or too strong for your preferences
-• Improper adjustment of these values will result in clipped or oversaturated effects</value>
+  <data name="SABT_Text_WaistBeltsGain" xml:space="preserve">
+    <value>These amplify (or reduce) the game forces applied to the **waist belts** only.</value>
+  </data>
+  <data name="SABT_Text_ShoulderBeltsGain" xml:space="preserve">
+    <value>These amplify (or reduce) the game forces applied to the **shoulder belts** only.</value>
   </data>
   <data name="SABT_Text_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>• The angle of the waist belts (looking from the side), relative to your rig's vertical axis (perpendicular to the floor)
@@ -419,6 +420,12 @@ Would you like to automatically **disable effects** to proceed?</value>
   </data>
   <data name="SABT_Label_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>Waist Belt Angle</value>
+  </data>
+  <data name="SABT_Label_WaistBeltsGain" xml:space="preserve">
+    <value>Waist Belts Gain</value>
+  </data>
+  <data name="SABT_Label_ShoulderBeltsGain" xml:space="preserve">
+    <value>Shoulder Belts Gain</value>
   </data>
   <data name="SABT_Text_Configuration" xml:space="preserve">
     <value>You can map any motor to any belt. They don't need to be in any specific order and the physical connectors you've used on the controller board have no impact on belt mapping or numerical motor identifiers. The identifiers are stored on the motors when you first assign them and will persist indefinitely (unless intentionally overridden).
@@ -581,7 +588,7 @@ You can then use the **Controls And Events** menu to assign your input devices t
 • **Auto-Tuning** will be automatically disabled if a different profile is selected</value>
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
-    <value>If you feel that one belt is pulling too hard relative to the others, you can reduce that belt's tension output here. This is **not recommended**, as it usually indicates you have a mechanical problem with your setup that needs to be resolved. If you aren't using _belt rollers_, consider adding them before adjusting these settings.</value>
+    <value>If you feel that one belt is pulling too hard relative to the others, you can reduce that belt's tension output here. This is **not recommended**, as it usually indicates you have a mechanical problem with your setup that needs to be resolved, such as pulley binding or excessive belt friction. Try to resolve such issues before adjusting these settings.</value>
   </data>
   <data name="SABT_Text_Developer" xml:space="preserve">
     <value>This tab can only be accessed by manually setting **IsDeveloper: true** in the plugin's settings JSON file. If you've done this, it's with the understanding that the options in this tab may cause unexpected or potentially unsafe behavior, or reduce performance of the plugin.
@@ -602,9 +609,9 @@ Setting an appropriate thermal throttling range above can protect your parts fro
 • At the **end** of the selected temperature range, the motors will be disabled to prevent damage</value>
   </data>
   <data name="SABT_Text_Telemetry" xml:space="preserve">
-    <value>• Adjust these ranges **before anything else**, as they control the overall mapping of telemetry forces to belt tension
-• Use **Auto-Tuning** to set these automatically, or adjust manually by observing plotted telemetry data during a replay
-• These should equal the **maximum forces** you expect your vehicle to experience under normal gameplay</value>
+    <value>Our motors aren't powerful enough to apply _realistic_ forces for every possible vehicle type, so for each **game** (and optionally **vehicle class**) we need to define at what reported **m/s²** values our motors should be reaching maximum torque output. The defaults are reasonable for most racing games, but you can find out what reasonable values are for your specific game and vehicle by driving around and monitoring the chart above. You can also use the **Auto-Tuning** feature to set these automatically, based upon observed telemetry values:
+• Setting these _too narrow_ will result in **clipping**, where game telemetry reports forces outside of our defined range and our motors constantly output **100%** of their available torque, rather than smooth transitions through their entire operating range
+• Setting these _too wide_ will result in **weak** and **undetailed** motor output, since they aren't making use their available torque</value>
   </data>
   <data name="SABT_Text_Smoothing" xml:space="preserve">
     <value>• Applies a smoothing effect to all tension output
@@ -622,17 +629,17 @@ Setting an appropriate thermal throttling range above can protect your parts fro
   <data name="SABT_Label_ExternalControl" xml:space="preserve">
     <value>External Controls</value>
   </data>
-  <data name="SABT_Label_LeftWaistStrength" xml:space="preserve">
-    <value>Left Waist Strength</value>
+  <data name="SABT_Label_LeftWaist" xml:space="preserve">
+    <value>Left Waist</value>
   </data>
-  <data name="SABT_Label_RightWaistStrength" xml:space="preserve">
-    <value>Right Waist Strength</value>
+  <data name="SABT_Label_RightWaist" xml:space="preserve">
+    <value>Right Waist</value>
   </data>
-  <data name="SABT_Label_LeftShoulderStrength" xml:space="preserve">
-    <value>Left Shoulder Strength</value>
+  <data name="SABT_Label_LeftShoulder" xml:space="preserve">
+    <value>Left Shoulder</value>
   </data>
-  <data name="SABT_Label_RightShoulderStrength" xml:space="preserve">
-    <value>Right Shoulder Strength</value>
+  <data name="SABT_Label_RightShoulder" xml:space="preserve">
+    <value>Right Shoulder</value>
   </data>
   <data name="SABT_Label_Mapping" xml:space="preserve">
     <value>Mapping</value>
@@ -652,14 +659,8 @@ Setting an appropriate thermal throttling range above can protect your parts fro
   <data name="SABT_Label_Status" xml:space="preserve">
     <value>Status</value>
   </data>
-  <data name="SABT_Label_SurgeStrength" xml:space="preserve">
-    <value>Surge Strength (Acceleration &amp; Braking)</value>
-  </data>
-  <data name="SABT_Label_SwayStrength" xml:space="preserve">
-    <value>Sway Strength (Cornering)</value>
-  </data>
-  <data name="SABT_Label_HeaveStrength" xml:space="preserve">
-    <value>Heave Strength (Bumps &amp; Jumps)</value>
+  <data name="SABT_Label_Sway" xml:space="preserve">
+    <value>Sway (Cornering)</value>
   </data>
   <data name="SABT_Label_SerialPort" xml:space="preserve">
     <value>Serial Port</value>
@@ -667,11 +668,8 @@ Setting an appropriate thermal throttling range above can protect your parts fro
   <data name="SABT_Label_Engine" xml:space="preserve">
     <value>Engine RPM</value>
   </data>
-  <data name="SABT_Label_SurgeLimits" xml:space="preserve">
-    <value>Surge Limits (Acceleration &amp; Braking)</value>
-  </data>
-  <data name="SABT_Label_SwayLimits" xml:space="preserve">
-    <value>Sway Limits (Cornering)</value>
+  <data name="SABT_Label_Surge" xml:space="preserve">
+    <value>Surge (Acceleration &amp; Braking)</value>
   </data>
   <data name="SABT_Label_TemperatureThrottlingRange" xml:space="preserve">
     <value>Temperature Throttling Range</value>
@@ -679,8 +677,8 @@ Setting an appropriate thermal throttling range above can protect your parts fro
   <data name="SABT_Label_Temperatures" xml:space="preserve">
     <value>Temperatures</value>
   </data>
-  <data name="SABT_Label_HeaveLimits" xml:space="preserve">
-    <value>Heave Limits (Bumps &amp; Jumps)</value>
+  <data name="SABT_Label_Heave" xml:space="preserve">
+    <value>Heave (Bumps &amp; Jumps)</value>
   </data>
   <data name="SABT_Label_SmoothingFactor" xml:space="preserve">
     <value>Smoothing Factor</value>

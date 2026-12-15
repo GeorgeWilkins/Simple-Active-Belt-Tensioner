@@ -614,7 +614,7 @@ namespace User.ActiveBeltTensioner
 
                     if (motor.IsConnected && motor.Mapping.Key != Motor.MotorMapping.Unused.Key)
                     {
-                        // Query Motor Status
+                        // Query Motor
                         if (currentTicks - _lastQueryTicks >= _motorQueryTicks)
                         {
                             motor.Query(true);
@@ -622,45 +622,65 @@ namespace User.ActiveBeltTensioner
                             _lastQueryTicks = currentTicks;
                         }
 
-                        // Apply Thermal Throttling
-                        int reductionRange = _plugin.Settings.StoppedOutputTemperature - _plugin.Settings.ReducedOutputTemperature;
-                        double outputReduction = 1.0;
+                        // Apply Thermal Throttling (Equally Across Motors)
+                        int reducedTemperature = _plugin.Settings.ReducedOutputTemperature;
+                        int stoppedTemperature = _plugin.Settings.StoppedOutputTemperature;
+                        double thermalMultiplier = 1.0;
 
-                        if (motor.Temperature >= _plugin.Settings.ReducedOutputTemperature)
+                        foreach (Motor otherMotor in Motors)
                         {
-                            motor.Status = Motor.MotorStatus.Overheating;
+                            byte? temperature = otherMotor.Temperature;
 
-                            double motorReduction = Math.Max(0.0, Math.Min(1.0,
-                                (_plugin.Settings.StoppedOutputTemperature - (motor.Temperature ?? 0)) / (double)reductionRange
-                            ));
+                            if (!otherMotor.IsConnected || otherMotor.Mapping.Key == Motor.MotorMapping.Unused.Key || !temperature.HasValue)
+                            {
+                                continue;
+                            }
 
-                            outputReduction = Math.Min(outputReduction, motorReduction);
+                            if (temperature.Value >= stoppedTemperature)
+                            {
+                                thermalMultiplier = 0.0;
+                            }
+                            else if (temperature.Value >= reducedTemperature)
+                            {
+                                thermalMultiplier = Math.Min(
+                                    thermalMultiplier,
+                                    (stoppedTemperature - temperature.Value) / (double)(stoppedTemperature - reducedTemperature)
+                                );
+                            }
                         }
 
-                        if (motor.Temperature >= _plugin.Settings.StoppedOutputTemperature)
+                        // Update Motor Status
+                        if (motor.Temperature >= stoppedTemperature)
                         {
                             motor.Status = Motor.MotorStatus.Overheated;
-
-                            outputReduction = 0.0;
+                        }
+                        else if (motor.Temperature >= reducedTemperature)
+                        {
+                            motor.Status = Motor.MotorStatus.Overheating;
+                        }
+                        else
+                        {
+                            motor.Status = Motor.MotorStatus.Connected;
                         }
 
                         // Map Torque Output
                         double motorTorque = 0.0;
+
                         if (motor.Mapping.Key == Motor.MotorMapping.LeftShoulder.Key)
                         {
-                            motorTorque = shoulderLeft * outputReduction;
+                            motorTorque = shoulderLeft * thermalMultiplier;
                         }
                         else if (motor.Mapping.Key == Motor.MotorMapping.RightShoulder.Key)
                         {
-                            motorTorque = shoulderRight * outputReduction;
+                            motorTorque = shoulderRight * thermalMultiplier;
                         }
                         else if (motor.Mapping.Key == Motor.MotorMapping.LeftWaist.Key)
                         {
-                            motorTorque = waistLeft * outputReduction;
+                            motorTorque = waistLeft * thermalMultiplier;
                         }
                         else if (motor.Mapping.Key == Motor.MotorMapping.RightWaist.Key)
                         {
-                            motorTorque = waistRight * outputReduction;
+                            motorTorque = waistRight * thermalMultiplier;
                         }
 
                         // Send Command

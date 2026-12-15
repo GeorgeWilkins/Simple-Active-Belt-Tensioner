@@ -408,10 +408,11 @@ Vuoi **disabilitare gli effetti** automaticamente per procedere?</value>
     <value>• Quanto è inclinato all'indietro lo schienale del sedile, rispetto all'asse verticale del tuo rig (perpendicolare al pavimento)
 • Utilizzato per calcolare come le forze di gioco devono essere applicate alle tue cinture</value>
   </data>
-  <data name="SABT_Text_Strengths" xml:space="preserve">
-    <value>• Regola questi valori **dopo tutto il resto**, poiché normalmente dovrebbero essere lasciati al valore predefinito **100%**
-• Aumenta o diminuisci questi valori se un effetto è troppo debole o troppo forte per le tue preferenze
-• Una regolazione impropria di questi valori comporterà effetti tagliati o sovrasaturati</value>
+  <data name="SABT_Text_WaistBeltsGain" xml:space="preserve">
+    <value>Questi amplificano (o riducono) le forze di gioco applicate solo alle **cinture**.</value>
+  </data>
+  <data name="SABT_Text_ShoulderBeltsGain" xml:space="preserve">
+    <value>Questi amplificano (o riducono) le forze di gioco applicate solo alle **cinture per le spalle**.</value>
   </data>
   <data name="SABT_Text_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>• L'angolo delle cinture in vita (guardando di lato), rispetto all'asse verticale del tuo rig (perpendicolare al pavimento)
@@ -419,6 +420,12 @@ Vuoi **disabilitare gli effetti** automaticamente per procedere?</value>
   </data>
   <data name="SABT_Label_WaistBeltDegreesFromVertical" xml:space="preserve">
     <value>Angolo della cintura in vita</value>
+  </data>
+  <data name="SABT_Label_WaistBeltsGain" xml:space="preserve">
+    <value>Guadagno Cinture</value>
+  </data>
+  <data name="SABT_Label_ShoulderBeltsGain" xml:space="preserve">
+    <value>Guadagno cinture spalle</value>
   </data>
   <data name="SABT_Text_Configuration" xml:space="preserve">
     <value>Puoi associare qualsiasi motore a qualsiasi cinghia. Non devono essere in un ordine specifico e i connettori fisici che hai usato sulla scheda di controllo non hanno alcun impatto sull'associazione delle cinghie o sugli identificatori numerici dei motori. Gli identificatori vengono memorizzati sui motori quando li assegni per la prima volta e persisteranno indefinitamente (a meno che non vengano sovrascritti intenzionalmente).
@@ -581,7 +588,7 @@ Puoi quindi usare il menu **Controls And Events** per assegnare i tuoi dispositi
 • **Auto-Tuning** verrà disabilitato automaticamente se viene selezionato un profilo diverso</value>
   </data>
   <data name="SABT_Text_Biases" xml:space="preserve">
-    <value>Se ritieni che una cinghia stia tirando troppo rispetto alle altre, qui puoi ridurre l'uscita di tensione di quella cinghia. Questo **non è consigliato**, poiché di solito indica che c'è un problema meccanico nella tua configurazione che deve essere risolto. Se non stai usando i _rulli per cinghia_, considera di aggiungerli prima di modificare queste impostazioni.</value>
+    <value>Se percepisci che una cinghia tira troppo rispetto alle altre, puoi ridurre qui l'output di tensione di quella cinghia. Questo **non è consigliato**, poiché di solito indica un problema meccanico nella tua configurazione che deve essere risolto, come il bloccaggio della puleggia o un'eccessiva frizione della cinghia. Cerca di risolvere tali problemi prima di modificare queste impostazioni.</value>
   </data>
   <data name="SABT_Text_Developer" xml:space="preserve">
     <value>Questa scheda è accessibile solo impostando manualmente **IsDeveloper: true** nel file JSON delle impostazioni del plugin. Se lo hai fatto, è nella consapevolezza che le opzioni in questa scheda possono causare comportamenti imprevisti o potenzialmente non sicuri, oppure ridurre le prestazioni del plugin.
@@ -600,9 +607,9 @@ Impostare qui sopra un intervallo appropriato di limitazione termica può proteg
 • Alla **fine** dell'intervallo di temperatura selezionato, i motori verranno disabilitati per prevenire danni</value>
   </data>
   <data name="SABT_Text_Telemetry" xml:space="preserve">
-    <value>• Regola questi intervalli **prima di tutto**, poiché controllano la mappatura complessiva delle forze di telemetria alla tensione della cintura
-• Usa **Auto-Tuning** per impostarli automaticamente, oppure regolali manualmente osservando i dati di telemetria tracciati durante un replay
-• Questi dovrebbero corrispondere alle **forze massime** che prevedi che il tuo veicolo sperimenti durante il normale gameplay</value>
+    <value>I nostri motori non sono abbastanza potenti da applicare forze _realistiche_ per ogni possibile tipo di veicolo, quindi per ogni **gioco** (ed eventualmente **classe di veicolo**) dobbiamo definire a quali valori riportati di **m/s²** i nostri motori dovrebbero raggiungere la coppia massima. I valori predefiniti sono ragionevoli per la maggior parte dei giochi di guida, ma puoi scoprire quali sono i valori ragionevoli per il tuo gioco e veicolo specifico guidando e monitorando il grafico qui sopra. Puoi anche usare la funzione di **Auto-Tuning** per impostarli automaticamente, in base ai valori di telemetria osservati:
+• Impostarli in modo _troppo stretto_ comporterà **clipping**, dove la telemetria di gioco riporta forze al di fuori del nostro intervallo definito e i nostri motori producono costantemente il **100%** della coppia disponibile, invece di transizioni fluide lungo l'intero intervallo operativo
+• Impostarli in modo _troppo ampio_ comporterà un'uscita motore **debole** e **poco dettagliata**, poiché non sfruttano la coppia disponibile</value>
   </data>
   <data name="SABT_Text_Smoothing" xml:space="preserve">
     <value>• Applica un effetto di smussamento a tutti i valori di tensione in uscita
@@ -620,17 +627,17 @@ Impostare qui sopra un intervallo appropriato di limitazione termica può proteg
   <data name="SABT_Label_ExternalControl" xml:space="preserve">
     <value>Controlli esterni</value>
   </data>
-  <data name="SABT_Label_LeftWaistStrength" xml:space="preserve">
-    <value>Forza della vita sinistra</value>
+  <data name="SABT_Label_LeftWaist" xml:space="preserve">
+    <value>Vita sinistra</value>
   </data>
-  <data name="SABT_Label_RightWaistStrength" xml:space="preserve">
-    <value>Forza della vita destra</value>
+  <data name="SABT_Label_RightWaist" xml:space="preserve">
+    <value>Vita destra</value>
   </data>
-  <data name="SABT_Label_LeftShoulderStrength" xml:space="preserve">
-    <value>Forza della spalla sinistra</value>
+  <data name="SABT_Label_LeftShoulder" xml:space="preserve">
+    <value>Spalla sinistra</value>
   </data>
-  <data name="SABT_Label_RightShoulderStrength" xml:space="preserve">
-    <value>Forza della spalla destra</value>
+  <data name="SABT_Label_RightShoulder" xml:space="preserve">
+    <value>Spalla destra</value>
   </data>
   <data name="SABT_Label_Mapping" xml:space="preserve">
     <value>Mappatura</value>
@@ -650,14 +657,8 @@ Impostare qui sopra un intervallo appropriato di limitazione termica può proteg
   <data name="SABT_Label_Status" xml:space="preserve">
     <value>Stato</value>
   </data>
-  <data name="SABT_Label_SurgeStrength" xml:space="preserve">
-    <value>Intensità della spinta (Accelerazione &amp; Frenata)</value>
-  </data>
-  <data name="SABT_Label_SwayStrength" xml:space="preserve">
-    <value>Intensità ondeggiamento (in curva)</value>
-  </data>
-  <data name="SABT_Label_HeaveStrength" xml:space="preserve">
-    <value>Intensità del sollevamento (Dossi e Salti)</value>
+  <data name="SABT_Label_Sway" xml:space="preserve">
+    <value>Sway (Inclinazione in curva)</value>
   </data>
   <data name="SABT_Label_SerialPort" xml:space="preserve">
     <value>Porta seriale</value>
@@ -665,11 +666,8 @@ Impostare qui sopra un intervallo appropriato di limitazione termica può proteg
   <data name="SABT_Label_Engine" xml:space="preserve">
     <value>Giri Motore</value>
   </data>
-  <data name="SABT_Label_SurgeLimits" xml:space="preserve">
-    <value>Limiti di spinta (Accelerazione e Frenata)</value>
-  </data>
-  <data name="SABT_Label_SwayLimits" xml:space="preserve">
-    <value>Limiti Sway (Curva)</value>
+  <data name="SABT_Label_Surge" xml:space="preserve">
+    <value>Accelerazione (Accelerazione e frenata)</value>
   </data>
   <data name="SABT_Label_TemperatureThrottlingRange" xml:space="preserve">
     <value>Intervallo di Limitazione Termica</value>
@@ -677,8 +675,8 @@ Impostare qui sopra un intervallo appropriato di limitazione termica può proteg
   <data name="SABT_Label_Temperatures" xml:space="preserve">
     <value>Temperature</value>
   </data>
-  <data name="SABT_Label_HeaveLimits" xml:space="preserve">
-    <value>Limiti di Escursione Verticale (Dossi &amp; Salti)</value>
+  <data name="SABT_Label_Heave" xml:space="preserve">
+    <value>Sobbalzi (Dossi e Salti)</value>
   </data>
   <data name="SABT_Label_SmoothingFactor" xml:space="preserve">
     <value>Fattore di Smoothing</value>

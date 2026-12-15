@@ -76,7 +76,7 @@ namespace User.ActiveBeltTensioner
             };
         }
 
-        /// <summary>Applies force calculations to the given <see cref="TelemetrySnapshot" />, translating acceleration by seat angle and projecting waist belts by their configured angles</summary>
+        /// <summary>Applies force calculations to the given <see cref="TelemetrySnapshot" />, using the seat angle for shoulder belts and the vehicle-frame belt angle for waist belts</summary>
         public void CalculateForcesAndTorques(
             TelemetrySnapshot telemetrySnapshot,
             double millisecondsSinceLastUpdate,
@@ -89,31 +89,26 @@ namespace User.ActiveBeltTensioner
             // Check Game State
             if (telemetrySnapshot.IsActive)
             {
-                // Convert Telemetry To Vehicle Acceleration
+                // Map Game Telemetry To Vehicle Acceleration
                 AccelerationVector vehicleAcceleration = new AccelerationVector(
                     telemetrySnapshot.Surge,
                     telemetrySnapshot.Sway,
                     telemetrySnapshot.Heave
                 );
 
-                // Normalize Vehicle Acceleration (Before Adapting To Seat Frame Of Reference)
+                // Normalize (-1.0 To +1.0) Using Mapped Telemetry Ranges
                 AccelerationVector normalizedAcceleration = new AccelerationVector(
                     NormalizeAcceleration(vehicleAcceleration.X, _settings.MinimumSurge, _settings.MaximumSurge, _settings.SurgeInverted),
                     NormalizeAcceleration(vehicleAcceleration.Y, _settings.MinimumSway, _settings.MaximumSway, _settings.SwayInverted),
                     NormalizeAcceleration(vehicleAcceleration.Z, _settings.MinimumHeave, _settings.MaximumHeave, _settings.HeaveInverted)
                 );
 
-                // Apply Per-Axis Strength Gains
-                AccelerationVector strengthAdjustedAcceleration = ApplyStrengthGains(normalizedAcceleration);
+                // Translate Vehicle Acceleration To Seat Acceleration (Accounting For Angle)
+                AccelerationVector seatAcceleration = TranslateToSeatFrameOfReference(normalizedAcceleration);
 
-                // Translate To Seat Frame Of Reference & Calculate Belt Tensions
-                CalculateBeltTensions(
-                    TranslateToSeatFrameOfReference(strengthAdjustedAcceleration),
-                    out leftShoulderTarget,
-                    out rightShoulderTarget,
-                    out leftWaistTarget,
-                    out rightWaistTarget
-                );
+                // Calculate Belt Tensions
+                CalculateShoulderBeltTensions(seatAcceleration, out leftShoulderTarget, out rightShoulderTarget);
+                CalculateWaistBeltTensions(normalizedAcceleration, out leftWaistTarget, out rightWaistTarget);
 
                 // Apply Additional Effects
                 BeltTensionTargets beltTensionTargets = new BeltTensionTargets(
@@ -145,10 +140,10 @@ namespace User.ActiveBeltTensioner
             }
 
             // Apply Strength Biases
-            leftShoulderTarget *= (_settings.LeftShoulderStrength / 100.0);
-            rightShoulderTarget *= (_settings.RightShoulderStrength / 100.0);
-            leftWaistTarget *= (_settings.LeftWaistStrength / 100.0);
-            rightWaistTarget *= (_settings.RightWaistStrength / 100.0);
+            leftShoulderTarget *= (_settings.LeftShoulderBias / 100.0);
+            rightShoulderTarget *= (_settings.RightShoulderBias / 100.0);
+            leftWaistTarget *= (_settings.LeftWaistBias / 100.0);
+            rightWaistTarget *= (_settings.RightWaistBias / 100.0);
         }
 
         /// <summary>Changes the frame of reference from the vehicle to the driver seat, accounting for its angle relative to the vehicle's vertical axis</summary>
@@ -159,24 +154,9 @@ namespace User.ActiveBeltTensioner
             double sin = Math.Sin(seatRadiansFromVertical);
 
             double rotatedX = acceleration.X * cos - acceleration.Z * sin;
-            double rotatedY = acceleration.Y;
             double rotatedZ = acceleration.X * sin + acceleration.Z * cos;
 
-            return new AccelerationVector(rotatedX, rotatedY, rotatedZ);
-        }
-
-        /// <summary>Applies configurable per-axis strength gains to normalized acceleration</summary>
-        private AccelerationVector ApplyStrengthGains(AccelerationVector acceleration)
-        {
-            double surgeGain = PercentageToGain(_settings.SurgeStrength);
-            double swayGain = PercentageToGain(_settings.SwayStrength);
-            double heaveGain = PercentageToGain(_settings.HeaveStrength);
-
-            return new AccelerationVector(
-                acceleration.X * surgeGain,
-                acceleration.Y * swayGain,
-                acceleration.Z * heaveGain
-            );
+            return new AccelerationVector(rotatedX, acceleration.Y, rotatedZ);
         }
 
         /// <summary>Converts a 0-200 strength slider to gain where 100 = 1.0x</summary>
@@ -185,45 +165,60 @@ namespace User.ActiveBeltTensioner
             return Clamp(percentage, 0.0, 200.0) / 100.0;
         }
 
-        /// <summary>Determines belt forces to apply based on the given acceleration vector and predefined belt geometry</summary>
-        private void CalculateBeltTensions(
-            AccelerationVector acceleration,
-            out double leftShoulderTension,
-            out double rightShoulderTension,
-            out double leftWaistTension,
-            out double rightWaistTension)
+        /// <summary>Returns the calculated tension for a shoulder belt, based on the given acceleration vector and force gain values</summary>
+        private void CalculateShoulderBeltTensions(AccelerationVector acceleration, out double leftShoulderTarget, out double rightShoulderTarget)
         {
-            leftShoulderTension = CalculateShoulderBeltTension(acceleration, -1.0);
-            rightShoulderTension = CalculateShoulderBeltTension(acceleration, 1.0);
-            leftWaistTension = CalculateWaistBeltTension(acceleration, _leftWaist.RadiansFromVertical);
-            rightWaistTension = CalculateWaistBeltTension(acceleration, _rightWaist.RadiansFromVertical);
+            AccelerationVector adjustedAcceleration = new AccelerationVector(
+                acceleration.X * PercentageToGain(_settings.ShoulderSurgeGain),
+                acceleration.Y * PercentageToGain(_settings.ShoulderSwayGain),
+                acceleration.Z * PercentageToGain(_settings.ShoulderHeaveGain)
+            );
+
+            double leftForceComponent = adjustedAcceleration.X - adjustedAcceleration.Y - adjustedAcceleration.Z;
+            double rightForceComponent = adjustedAcceleration.X + adjustedAcceleration.Y - adjustedAcceleration.Z;
+
+            leftShoulderTarget = MapForceComponentToTension(Clamp(leftForceComponent, -1.0, 1.0));
+            rightShoulderTarget = MapForceComponentToTension(Clamp(rightForceComponent, -1.0, 1.0));
         }
 
-        /// <summary>Returns the calculated tension for a shoulder belt, based on the given acceleration vector</summary>
-        private double CalculateShoulderBeltTension(AccelerationVector acceleration, double sideSign)
+        /// <summary>Returns the calculated tension for a waist belt, based on the given acceleration vector, belt angle and force gain values</summary>
+        private void CalculateWaistBeltTensions(AccelerationVector acceleration, out double leftWaistTarget, out double rightWaistTarget)
         {
-            double forceComponent = acceleration.X + (acceleration.Y * sideSign);
+            AccelerationVector adjustedAcceleration = new AccelerationVector(
+                acceleration.X * PercentageToGain(_settings.WaistSurgeGain),
+                acceleration.Y * PercentageToGain(_settings.WaistSwayGain),
+                acceleration.Z * PercentageToGain(_settings.WaistHeaveGain)
+            );
 
-            return MapForceComponentToTension(Clamp(forceComponent, -1.0, 1.0));
-        }
+            double leftBeltCos = Math.Cos(_leftWaist.RadiansFromVertical);
+            double rightBeltCos = Math.Cos(_rightWaist.RadiansFromVertical);
+            
+            double leftBeltSin = Math.Sin(_leftWaist.RadiansFromVertical);
+            double rightBeltSin = Math.Sin(_rightWaist.RadiansFromVertical);
 
-        /// <summary>Returns the calculated tension for a waist belt, based on the given acceleration vector and belt angle</summary>
-        private double CalculateWaistBeltTension(AccelerationVector acceleration, double beltRadiansFromVertical)
-        {
-            double beltCos = Math.Cos(beltRadiansFromVertical);
-            double beltSin = Math.Sin(beltRadiansFromVertical);
+            double leftSurgeComponent = adjustedAcceleration.X * Math.Abs(leftBeltSin);
+            double rightSurgeComponent = adjustedAcceleration.X * Math.Abs(rightBeltSin);
 
-            double surgeComponent = acceleration.X * beltCos;
-            double swayComponent = 0.0;
+            double leftSwayComponent = 0.0;
+            double rightSwayComponent = 0.0;
 
-            if (Math.Abs(beltSin) > 0.01)
+            if (Math.Abs(leftBeltSin) > 0.01)
             {
-                swayComponent = (acceleration.Y * -beltSin) / Math.Abs(beltSin);
+                leftSwayComponent = (adjustedAcceleration.Y * -leftBeltSin) / Math.Abs(leftBeltSin);
+            }
+            if (Math.Abs(rightBeltSin) > 0.01)
+            {
+                rightSwayComponent = (adjustedAcceleration.Y * -rightBeltSin) / Math.Abs(rightBeltSin);
             }
 
-            double forceComponent = surgeComponent + swayComponent;
+            double leftHeaveComponent = -adjustedAcceleration.Z * leftBeltCos;
+            double rightHeaveComponent = -adjustedAcceleration.Z * rightBeltCos;
 
-            return MapForceComponentToTension(Clamp(forceComponent, -1.0, 1.0));
+            double leftForceComponent = leftSurgeComponent + leftSwayComponent + leftHeaveComponent;
+            double rightForceComponent = rightSurgeComponent + rightSwayComponent + rightHeaveComponent;
+
+            leftWaistTarget = MapForceComponentToTension(Clamp(leftForceComponent, -1.0, 1.0));
+            rightWaistTarget = MapForceComponentToTension(Clamp(rightForceComponent, -1.0, 1.0));
         }
 
         private double MapForceComponentToTension(double forceComponent)
