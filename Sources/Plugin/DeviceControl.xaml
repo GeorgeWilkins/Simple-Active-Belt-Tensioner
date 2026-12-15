@@ -20,6 +20,8 @@
 
     <UserControl.Resources>
 
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
         <Style x:Key="ProfileListBoxItemStyle" TargetType="ListBoxItem">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
@@ -874,6 +876,23 @@
                                 </StackPanel>
                             </styles:SHTitledGroup>
                         </StackPanel>
+                    </styles:SHTabItem>
+                    <styles:SHTabItem Header="{SLoc SABT_Tab_Developer}" d:Header="Tab" Visibility="{Binding Settings.IsDeveloper, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                        <styles:SHTitledGroup Title="{SLoc SABT_Title_Developer}" d:Title="Title" Margin="10,10,10,10">
+                            <StackPanel>
+
+                                <StackPanel>
+                                    <TextBlock TextWrapping="WrapWithOverflow" Margin="0,0,0,0">
+                                        <Label Content="{SLoc SABT_Label_EnableDeveloper}" Margin="-5,0,0,0" FontWeight="Bold" />
+                                        <styles:SHToggleCheckbox IsChecked="{Binding Settings.IsDeveloper, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="WrapWithOverflow" Margin="0,5,0,0" LineHeight="20">
+                                        <local:MarkdownFormattedText Key="SABT_Text_Developer" />
+                                    </TextBlock>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </styles:SHTitledGroup>
                     </styles:SHTabItem>
                     <styles:SHTabItem Header="{SLoc SABT_Tab_Credits}" d:Header="Tab">
                         <styles:SHTitledGroup Title="{SLoc SABT_Title_Credits}" d:Title="Title" Margin="10,10,10,10">

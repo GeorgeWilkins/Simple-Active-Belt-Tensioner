@@ -135,6 +135,20 @@ namespace User.ActiveBeltTensioner
             }
         }
 
+        private bool _isDeveloper = false;
+        public bool IsDeveloper
+        {
+            get { return _isDeveloper; }
+            set
+            {
+                if (_isDeveloper != value)
+                {
+                    _isDeveloper = value;
+                    InvokePropertyChange(nameof(IsDeveloper));
+                }
+            }
+        }
+
         private bool _isAutomaticallySwitching = true;
         public bool IsAutomaticallySwitching
         {
@@ -160,11 +174,6 @@ namespace User.ActiveBeltTensioner
             get { return _reducedOutputTemperature; }
             set
             {
-                value = Math.Min(
-                    Math.Max(value, 40),
-                    _stoppedOutputTemperature - 1
-                );
-
                 if (_reducedOutputTemperature != value)
                 {
                     _reducedOutputTemperature = value;
@@ -179,11 +188,6 @@ namespace User.ActiveBeltTensioner
             get { return _stoppedOutputTemperature; }
             set
             {
-                value = Math.Min(
-                    Math.Max(value, _reducedOutputTemperature + 1),
-                    80
-                );
-
                 if (_stoppedOutputTemperature != value)
                 {
                     _stoppedOutputTemperature = value;

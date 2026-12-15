@@ -275,33 +275,42 @@ namespace User.ActiveBeltTensioner
         {
             try
             {
-                string settingsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "PluginsData", "Common", "DevicePlugin.SimpleActiveBeltTensioner.json");
+                _plugin.Settings.Persist?.Invoke();
 
-                if (File.Exists(settingsPath))
+                try
                 {
-                    string settingsText;
-                    using (var fileStream = new FileStream(settingsPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                    using (var streamReader = new StreamReader(fileStream))
+                    string settingsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "PluginsData", "Common", "DevicePlugin.SimpleActiveBeltTensioner.json");
+
+                    if (File.Exists(settingsPath))
                     {
-                        settingsText = streamReader.ReadToEnd();
+                        string settingsText;
+                        using (var fileStream = new FileStream(settingsPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                        using (var streamReader = new StreamReader(fileStream))
+                        {
+                            settingsText = streamReader.ReadToEnd();
+                        }
+
+                        Clipboard.SetText(settingsText ?? "");
+
+                        Logging.Current.Info($"SABT: Copied plugin settings text to clipboard from '{settingsPath}'");
+
+                        ForegroundPrompt.ShowDialog(
+                            SLoc.GetValue("SABT_Message_SettingsCopied"),
+                            "Prompt.Settings.png",
+                            false
+                        );
+
+                        return;
                     }
-
-                    Clipboard.SetText(settingsText ?? "");
-
-                    Logging.Current.Info($"SABT: Copied plugin settings text to clipboard from '{settingsPath}'");
-
-                    ForegroundPrompt.ShowDialog(
-                        SLoc.GetValue("SABT_Message_SettingsCopied"),
-                        "Prompt.Settings.png",
-                        false
-                    );
-
-                    return;
+                }
+                catch (Exception exception)
+                {
+                    Logging.Current.Error($"SABT: Could not copy plugin settings text to clipboard ({exception.Message})\nStack: {exception.StackTrace}");
                 }
             }
             catch (Exception exception)
             {
-                Logging.Current.Error($"SABT: Could not copy plugin settings text to clipboard ({exception.Message})\nStack: {exception.StackTrace}");
+                Logging.Current.Error($"SABT: Could not persist plugin settings before copying text to clipboard ({exception.Message})\nStack: {exception.StackTrace}");
             }
 
             ForegroundPrompt.ShowDialog(
