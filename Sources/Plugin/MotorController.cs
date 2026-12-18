@@ -217,7 +217,7 @@ namespace User.ActiveBeltTensioner
         }
 
         private SerialPort _serialPort;
-
+        private readonly ManualResetEventSlim _serialDataReceived = new ManualResetEventSlim(false);
 
         private readonly DevicePlugin _plugin;
         private readonly List<string> _actionsIdentifiers = new List<string>();
@@ -260,7 +260,7 @@ namespace User.ActiveBeltTensioner
         /// <summary>Initializes and returns a serial port object with the given port name</summary>
         private SerialPort CreateSerialPort(string portName)
         {
-            return new SerialPort(portName, 115200)
+            SerialPort serialPort = new SerialPort(portName, 115200)
             {
                 Parity = Parity.None,
                 StopBits = StopBits.One,
@@ -270,6 +270,10 @@ namespace User.ActiveBeltTensioner
                 RtsEnable = false,
                 NewLine = "\n"
             };
+
+            serialPort.DataReceived += (sender, e) => _serialDataReceived.Set();
+
+            return serialPort;
         }
 
         /// <summary>Opens the selected serial port; checking motor communication automatically if enabled</summary>
@@ -798,16 +802,25 @@ namespace User.ActiveBeltTensioner
                 long timeoutTicks = (long)(timeout * System.Diagnostics.Stopwatch.Frequency / 1000.0);
                 int receivedBytes = 0;
 
+                // Only read bytes that have already arrived: a read that has to wait for data relies on the
+                // driver applying ReadTimeout, which some Wine versions never do (the read then never returns)
                 while (receivedBytes < 10)
                 {
-                    try
+                    _serialDataReceived.Reset();
+
+                    int availableBytes = _serialPort.BytesToRead;
+
+                    if (availableBytes > 0)
                     {
-                        int b = _serialPort.ReadByte();
-                        if (b < 0) { continue; }
-                        rx[receivedBytes++] = (byte)b;
+                        try
+                        {
+                            receivedBytes += _serialPort.Read(rx, receivedBytes, Math.Min(availableBytes, 10 - receivedBytes));
+                        }
+                        catch (TimeoutException)
+                        { }
+
+                        continue;
                     }
-                    catch (TimeoutException)
-                    { }
 
                     long elapsed = System.Diagnostics.Stopwatch.GetTimestamp() - startedAt;
 
@@ -817,6 +830,9 @@ namespace User.ActiveBeltTensioner
 
                         return false;
                     }
+
+                    // Woken by the DataReceived event; checking again every millisecond in case it's late
+                    _serialDataReceived.Wait(1);
                 }
             }
 
@@ -992,13 +1008,19 @@ namespace User.ActiveBeltTensioner
             List<DeviceInstance> devices = new List<DeviceInstance>();
 
             using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(
-                "SELECT Name, Caption, PNPDeviceID FROM Win32_PnPEntity"))
+                "SELECT Name, Caption, DeviceID, PNPDeviceID FROM Win32_PnPEntity"))
             {
                 foreach (ManagementObject mo in searcher.Get())
                 {
-                    string name = mo["Name"] as string ?? string.Empty;
-                    string caption = mo["Caption"] as string ?? string.Empty;
-                    string identifier = mo["PNPDeviceID"] as string ?? string.Empty;
+                    string name = GetPropertyString(mo, "Name") ?? string.Empty;
+                    string caption = GetPropertyString(mo, "Caption") ?? string.Empty;
+                    string identifier = GetPropertyString(mo, "PNPDeviceID");
+
+                    // Wine's WMI implementation doesn't provide PNPDeviceID, but its DeviceID holds the same value
+                    if (string.IsNullOrWhiteSpace(identifier))
+                    {
+                        identifier = GetPropertyString(mo, "DeviceID") ?? string.Empty;
+                    }
 
                     if (string.IsNullOrWhiteSpace(identifier))
                     {
@@ -1051,6 +1073,23 @@ namespace User.ActiveBeltTensioner
             _plugin.Settings.DeviceIdentifier = _device?.Identifier;
 
             return Devices;
+        }
+
+        /// <summary>Reads a string property from a WMI object, returning null (rather than throwing) if the property doesn't exist</summary>
+        /// <param name="managementObject">The WMI object to read from</param>
+        /// <param name="propertyName">The name of the property to read (case-insensitive)</param>
+        /// <returns>The property value, or null if it is absent or not a string</returns>
+        private static string GetPropertyString(ManagementBaseObject managementObject, string propertyName)
+        {
+            foreach (PropertyData property in managementObject.Properties)
+            {
+                if (string.Equals(property.Name, propertyName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return property.Value as string;
+                }
+            }
+
+            return null;
         }
 
         public sealed class DeviceInstance
