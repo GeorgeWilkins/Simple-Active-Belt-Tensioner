@@ -319,6 +319,15 @@ namespace User.ActiveBeltTensioner
                 false
             );
         }
+        private void CheckForUpdates(object sender, RoutedEventArgs e)
+        {
+            _plugin.DoWithoutWaiting(
+                devicePlugin =>
+                {
+                    devicePlugin.CheckForUpdates();
+                }
+            );
+        }
 
         private void ResetUpshiftingModifiers(object sender, RoutedEventArgs e)
         {

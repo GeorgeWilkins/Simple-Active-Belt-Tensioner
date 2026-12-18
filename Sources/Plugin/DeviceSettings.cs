@@ -168,6 +168,20 @@ namespace User.ActiveBeltTensioner
             }
         }
 
+        private bool _isAutomaticallyUpdating = true;
+        public bool IsAutomaticallyUpdating
+        {
+            get { return _isAutomaticallyUpdating; }
+            set
+            {
+                if (_isAutomaticallyUpdating != value)
+                {
+                    _isAutomaticallyUpdating = value;
+                    InvokePropertyChange(nameof(IsAutomaticallyUpdating));
+                }
+            }
+        }
+
         private int _reducedOutputTemperature = 45;
         public int ReducedOutputTemperature
         {

@@ -1,4 +1,5 @@
 ﻿using GameReaderCommon;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using OxyPlot;
 using OxyPlot.Annotations;
@@ -10,6 +11,8 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.Net.Http;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -48,6 +51,10 @@ namespace User.ActiveBeltTensioner
         public int SelectedTabIndex { get; set; } = 0;
 
         private static string _settingsName = "SimpleActiveBeltTensioner";
+        private static readonly HttpClient _updateClient = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+        private static int _updateCheckStarted;
+        private CancellationTokenSource _lifetimeCancellation;
+        private CancellationTokenSource _updateCancellation;
 
         private readonly object _motorControllerLock = new object();
         private readonly object _telemetryLock = new object();
@@ -233,6 +240,8 @@ namespace User.ActiveBeltTensioner
 
             // Load Serialised Settings
             Settings = LoadSettings();
+            _lifetimeCancellation = new CancellationTokenSource();
+            _updateCancellation = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCancellation.Token);
 
             // Register Actions (For External Control)
             pluginManager.AddAction(
@@ -401,6 +410,138 @@ namespace User.ActiveBeltTensioner
                 Name = "SABT.ControlLoop"
             };
             _controlThread.Start();
+
+            if (Interlocked.Exchange(ref _updateCheckStarted, 1) == 0)
+            {
+                CheckForUpdates(true);
+            }
+        }
+
+        /// <summary>Makes a web request to obtain the latest version of the plugin, then prompts for isAutomatic installation of the update if available</summary>
+        public async void CheckForUpdates(bool isAutomatic = false)
+        {
+            if (isAutomatic && (Settings == null || !Settings.IsAutomaticallyUpdating))
+            {
+                return;
+            }
+
+            CancellationToken cancellationToken = isAutomatic ? _updateCancellation.Token : _lifetimeCancellation.Token;
+            try
+            {
+                string currentVersion = typeof(DevicePlugin)
+                    .Assembly
+                    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                    ?.InformationalVersion;
+
+                if (string.IsNullOrWhiteSpace(currentVersion))
+                {
+                    currentVersion = typeof(DevicePlugin).Assembly.GetName().Version.ToString(3);
+                }
+
+                string requestUrl = "https://sabt.georgewilkins.co.uk/version?current=v" + Uri.EscapeDataString(currentVersion);
+
+                Logging.Current.Info("SABT: Checking Plugin Version (" + currentVersion + ")");
+
+                string responseBody;
+                using (HttpResponseMessage responseMessage = await _updateClient.GetAsync(requestUrl, cancellationToken))
+                {
+                    responseMessage.EnsureSuccessStatusCode();
+                    responseBody = await responseMessage.Content.ReadAsStringAsync();
+                }
+                JObject response = JObject.Parse(responseBody);
+                JToken shouldUpdateToken = response["shouldUpdate"];
+                JToken targetVersionToken = response["target"];
+
+                if (cancellationToken.IsCancellationRequested || (isAutomatic && !Settings.IsAutomaticallyUpdating))
+                {
+                    return;
+                }
+
+                if (shouldUpdateToken?.Type != JTokenType.Boolean || targetVersionToken?.Type != JTokenType.String)
+                {
+                    throw new JsonException("Invalid update check response");
+                }
+
+                string targetVersion = targetVersionToken.Value<string>();
+                bool shouldUpdate = shouldUpdateToken.Value<bool>();
+
+                Logging.Current.Info("SABT: Found Target Plugin Version (" + targetVersion + ", " + (shouldUpdate ? "Update Required" : "Update Not Required") + ")");
+
+                if (!shouldUpdate)
+                {
+                    if (!isAutomatic)
+                    {
+                        ForegroundPrompt.ShowDialog(
+                            SLoc.GetValue("SABT_Message_UpdateNotAvailable"),
+                            "Prompt.Settings.png",
+                            false
+                        );
+                    }
+                    return;
+                }
+
+                if (!Regex.IsMatch(targetVersion ?? string.Empty, @"^v[0-9]+\.[0-9]+\.[0-9]+$", RegexOptions.CultureInvariant))
+                {
+                    throw new JsonException("Invalid target version in update check response");
+                }
+
+                Logging.Current.Info("SABT: Identified New Target Plugin Version (" + currentVersion + " > " + targetVersion + ")");
+
+                if (
+                    !ForegroundPrompt.ShowDialog(
+                        string.Format(
+                            CultureInfo.CurrentCulture,
+                            SLoc.GetValue("SABT_Message_UpdateAvailable"),
+                            targetVersion
+                        ),
+                        "Prompt.Settings.png",
+                        true
+                    )
+                )
+                {
+                    Logging.Current.Warn("SABT: Plugin Update Refused");
+
+                    return;
+                }
+
+                string releaseUrl = "https://raw.githubusercontent.com/GeorgeWilkins/Simple-Active-Belt-Tensioner/refs/tags/" + targetVersion + "/Software/SABT%20SimHub%20Plugin.zip";
+
+                try
+                {
+                    Application application = Application.Current;
+                    if (application != null && !application.Dispatcher.HasShutdownStarted)
+                    {
+                        await UpdateInstaller.PrepareAndLaunch(releaseUrl, cancellationToken);
+                        await application.Dispatcher.InvokeAsync(() => application.Shutdown());
+                    }
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    Logging.Current.Info("SABT: Plugin Update Cancelled");
+                }
+                catch (Exception)
+                {
+                    Logging.Current.Error("SABT: Plugin Update Preparation Failed");
+
+                    ForegroundPrompt.ShowDialog(
+                        SLoc.GetValue("SABT_Message_UpdateFailed"),
+                        "Prompt.Settings.png",
+                        false
+                    );
+                }
+            }
+            catch (HttpRequestException)
+            {
+                Logging.Current.Warn("SABT: Plugin Version Check Request Failed");
+            }
+            catch (TaskCanceledException)
+            {
+                Logging.Current.Warn("SABT: Plugin Version Check Aborted");
+            }
+            catch (JsonException)
+            {
+                Logging.Current.Warn("SABT: Plugin Version Check Retrieved Invalid JSON");
+            }
         }
 
         private DeviceSettings ConfigureSettings(DeviceSettings settings)
@@ -474,6 +615,12 @@ namespace User.ActiveBeltTensioner
         /// <summary>Selectively initiates side effects for settings property changes</summary>
         private void OnSettingsChanged(object sender, PropertyChangedEventArgs e)
         {
+            if (e.PropertyName == nameof(Settings.IsAutomaticallyUpdating) && !Settings.IsAutomaticallyUpdating)
+            {
+                _updateCancellation?.Cancel();
+                return;
+            }
+
             if (
                 e.PropertyName == nameof(Settings.DeviceIdentifier)
             )
@@ -568,6 +715,7 @@ namespace User.ActiveBeltTensioner
         public void End(PluginManager pluginManager)
         {
             Logging.Current.Info($"SABT: Ending...");
+            _lifetimeCancellation?.Cancel();
 
             if (pluginManager.IsApplicationExiting)
             {

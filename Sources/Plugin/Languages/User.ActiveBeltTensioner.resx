@@ -708,4 +708,35 @@ If your motor controller is still not detected, you may also try:
 A connection could not be made to the motor controller. The host refused access to the serial port with the following message:
 </value>
   </data>
+  <data name="SABT_Label_AutomaticUpdates" xml:space="preserve">
+    <value>Update Automatically</value>
+  </data>
+  <data name="SABT_Text_AutomaticUpdates" xml:space="preserve">
+    <value>When enabled, the plugin will check for updates automatically when **SimHub** first launches. If an update is available, you will be prompted to install it automatically.
+
+If preferred, this can be disabled and the **Check For Plugin Update** button can be used instead; or you can manually install the plugin by downloading the files from **GitHub** and copying them to your **SimHub** directory.</value>
+  </data>
+  <data name="SABT_Message_UpdateAvailable" xml:space="preserve">
+    <value>#Update Available
+A newer version of **SABT** is now available ({0}).
+
+Would you like to install it now?</value>
+  </data>
+  <data name="SABT_Message_UpdateFailed" xml:space="preserve">
+    <value>#Update Failed
+The **SABT** update could not be installed automatically.
+
+You will need to download the update from **GitHub** and copy the plugin files into your **SimHub** installation directory manually.</value>
+  </data>
+  <data name="SABT_Button_CheckForUpdates" xml:space="preserve">
+    <value>Check For Plugin Update</value>
+  </data>
+  <data name="SABT_Message_UpdateNotAvailable" xml:space="preserve">
+    <value>#No Update Available
+You already have the latest version of **SABT** installed.</value>
+  </data>
+  <data name="SABT_Message_UpdateCheckFailed" xml:space="preserve">
+    <value>#Update Check Failed
+The latest version of **SABT** could not be checked. There may be a temporary connectivity issue.</value>
+  </data>
 </root>

@@ -704,4 +704,35 @@ Wenn Ihr Motorcontroller immer noch nicht erkannt wird, können Sie auch Folgend
     <value>#Fehler bei der seriellen Verbindung
 Es konnte keine Verbindung zum Motorcontroller hergestellt werden. Der Host hat den Zugriff auf den seriellen Port mit der folgenden Meldung verweigert:</value>
   </data>
+  <data name="SABT_Label_AutomaticUpdates" xml:space="preserve">
+    <value>Automatisch aktualisieren</value>
+  </data>
+  <data name="SABT_Text_AutomaticUpdates" xml:space="preserve">
+    <value>Wenn aktiviert, prüft das Plugin automatisch beim ersten Start von **SimHub** auf Updates. Falls ein Update verfügbar ist, werden Sie aufgefordert, dieses automatisch zu installieren.
+
+Falls bevorzugt, kann dies deaktiviert und stattdessen die Schaltfläche **Nach Plugin-Updates suchen** verwendet werden; oder Sie können das Plugin manuell installieren, indem Sie die Dateien von **GitHub** herunterladen und in Ihr **SimHub**-Verzeichnis kopieren.</value>
+  </data>
+  <data name="SABT_Message_UpdateAvailable" xml:space="preserve">
+    <value>#Update verfügbar
+Eine neuere Version von **SABT** ist jetzt verfügbar ({0}).
+
+Möchten Sie sie jetzt installieren?</value>
+  </data>
+  <data name="SABT_Message_UpdateFailed" xml:space="preserve">
+    <value>#Update fehlgeschlagen
+Das **SABT**-Update konnte nicht automatisch installiert werden.
+
+Sie müssen das Update von **GitHub** herunterladen und die Plugin-Dateien manuell in Ihr **SimHub**-Installationsverzeichnis kopieren.</value>
+  </data>
+  <data name="SABT_Button_CheckForUpdates" xml:space="preserve">
+    <value>Nach Plugin-Updates suchen</value>
+  </data>
+  <data name="SABT_Message_UpdateNotAvailable" xml:space="preserve">
+    <value>#Keine Aktualisierung verfügbar
+Sie haben bereits die neueste Version von **SABT** installiert.</value>
+  </data>
+  <data name="SABT_Message_UpdateCheckFailed" xml:space="preserve">
+    <value>#Aktualisierungsprüfung fehlgeschlagen
+Die neueste Version von **SABT** konnte nicht überprüft werden. Möglicherweise liegt ein vorübergehendes Verbindungsproblem vor.</value>
+  </data>
 </root>
