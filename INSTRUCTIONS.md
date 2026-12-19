@@ -19,7 +19,7 @@ Some of these items are only sold in multiples, so our guide prices are calculat
 
 | Guide Price (Each) | Quantity | Part | Notes | Example |
 | - | - | - | - | - |
-| `60 GBP` | `2x`-`4x` | `DDSM115`/`M0601` Motor | These two servo motors are the same OEM model and functionally identical. A basic two-channel shoulder belt configuration requires `2x` motors. Four-channel or tandem setups require `4x` motors | [PiHut UK](https://thepihut.com/products/ddsm115-direct-drive-servo-motor) / [Waveshare](https://www.waveshare.com/ddsm115.htm) / [DFRobot](https://www.dfrobot.com/product-3077.html) |
+| `60 GBP` | `2x`-`4x` | `Waveshare DDSM115`/`DFRobot M0601` Motor | These two servo motors are the same OEM model and functionally identical. A basic two-channel shoulder belt configuration requires `2x` motors. Four-channel or tandem setups require `4x` motors | [PiHut UK](https://thepihut.com/products/ddsm115-direct-drive-servo-motor) / [Waveshare](https://www.waveshare.com/ddsm115.htm) / [DFRobot](https://www.dfrobot.com/product-3077.html) |
 | `20 GBP` | `1x` | `DDSM Driver HAT (A)` Motor Controller | A motor controller board designed specifically for these motors; up to four at a time. It **must** be the `(A)` model, as there are a few different ones for different motors that are incompatible | [PiHut UK](https://thepihut.com/products/ddsm-hub-motor-driver-board) |
 | `2 GBP` | `2x`-`4x` | `6706` Bearing | `30x37x4mm` bearings for the self-orienting pulley covers (in the same quantity as the motors) | [Amazon UK](https://www.amazon.co.uk/dp/B0D4DN3RW8) |
 | `7 GBP` | `1x` | `M2.5` Screw & Nut Set | A selection of `M2.5` screws and nuts that we use to fit the various parts together. The kit includes everything you need for any possible motor configuration, including a hex key | [Amazon UK](https://www.amazon.co.uk/dp/B0FSWHZPGD) |
@@ -29,7 +29,9 @@ Some of these items are only sold in multiples, so our guide prices are calculat
 
 > 📢 **Important:**
 > - The motors are _sometimes_ sold in **pairs** rather than individually. Make sure you're ordering the correct quantity for your preferred setup
-> - There are many products in the `DDSM` series. Make sure you're buying the [DDSM115](https://www.waveshare.com/wiki/DDSM115) and [DDSM Driver HAT (A)](https://www.waveshare.com/wiki/DDSM_Driver_HAT_(A))
+> - The `DFRobot M0601` motors are sold in `"Left"` and `"Right"` variants. You can ignore this and buy whichever is available, as it only denotes tire tread orientation
+> - `DFRobot` don't offer a motor controller of their own; but the motors are essentially identical so they work just fine with the `Waveshare` motor controller
+> - There are many products in the `Waveshare "DDSM"` series. Make sure you're buying the [DDSM115 Motor](https://www.waveshare.com/wiki/DDSM115) and [DDSM Driver HAT (A)](https://www.waveshare.com/wiki/DDSM_Driver_HAT_(A)), rather than other incompatiblemodels
 > - You can use power supplies from `15V` to `20V` as long as they are capable of _at least_ `6A` continuous output; but exceeding `20V` is **not recommended**
 
 ### Power Supply
@@ -52,7 +54,7 @@ The motor controller accepts `5.5x2.5mm` barrel plugs or `XT60` connectors. Virt
 If you're building a **four-motor** configuration, you may find you need further reach than the standard `~20cm` motor cables provide. In that case you can buy commonly available extension cables:
 - `JST-XH 2-pin` extension for power ([AliExpress](https://www.aliexpress.com/item/1005012290038006.html))
     - One per motor
-    - Commonly described as `1S` `Balancing Extension`
+    - Commonly described as `"1S Balancing Extension"`
     - `22AWG` minimum
 - `JST-ZH 4-pin` extension for data (one per motor) ([AliExpress](https://www.aliexpress.com/item/1005010199761105.html))
     - One per motor
@@ -254,7 +256,7 @@ The choice of which holes to use is up to you and very much specific to your sea
 | 1 | Assemble the protection unit parts; the four `M2.5x16` bolts, four `M2.5` nuts, the capacitor, the diode board, the adapter cable and printed case. Cut the adapter cable in half as shown. | <img alt="The Protection Unit Parts" src="https://github.com/user-attachments/assets/ddfda194-d2f4-4281-981d-05b19c949105" /> |
 | 2 | Bend the capacitor legs as pictured, taking care not to damage the capacitor and noting the oritentation shown. If the legs of the screw terminals protrude significantly from the bottom of the board, take this opportunity to trim them down with some snips. | <img alt="Preparing The Capacitor" src="https://github.com/user-attachments/assets/6e90ebc7-1995-4ca5-8633-d8ee716afb25" /> |
 | 3 | Fully loosen the screw terminals. Insert the capacitor legs into the **output** screw terminals as shown (`GND` and `VOUT` on the board). with the capacitor `-` leg going into the board's `GND` as pictured. Do not tighten the terminals yet. | <img alt="Fitting The Capacitor" src="https://github.com/user-attachments/assets/ac39b922-a48f-485c-b380-bf5970740076" /> |
-| 4 | Trim off roughly `6mm` of sheathing from the adapter cable ends and twist as shown. | <img width="1554" height="1166" alt="image" src="https://github.com/user-attachments/assets/aae038d5-e829-486f-8191-7227fdbdf8bf" /> |
+| 4 | Trim off roughly `6mm` of sheathing from the adapter cable ends and twist as shown. | <img alt="Trimming The Wires" src="https://github.com/user-attachments/assets/aae038d5-e829-486f-8191-7227fdbdf8bf" /> |
 | 6 | Insert the bare wires into the screw terminals. The `XT60` cable should be on the **output** side and the round DC barrel cable should be on the **input** side. **Black** to `GND` and **red** to `VOUT` and `VIN`. Tighten up the screws as much as they will go. |  <img alt="Inserting The Wires" src="https://github.com/user-attachments/assets/0a9b5a0d-ac72-4451-a24e-41a58c598081" /> |
 | 5 | Check for any stray or loose wires and adjust if needed. Install the unit into the printed case, taking care not to disturb the fitted wires. Make sure that the black outer sheath of the cable goes _completely inside_ the case as shown, so that the case lid can clamp down on it once closed. | <img alt="Fitting Into The Case" src="https://github.com/user-attachments/assets/99450677-ceb3-4b04-8392-2bc96aac6a44" /> |
 | 8 | Install the `M2.5x16MM` screws and nuts into the case and tighten as much as they will reasonably go. Ideally if you happen to have a multimeter, before attempting to power the controller board, check that the `XT60` connector produces the expected `15V` in the correct polarity (the **flat** side should be `+` and the **beveled** side `-`) when the power supply is connected to the dc barrel plug. |  <img alt="The Completed Protection Unit" src="https://github.com/user-attachments/assets/f5234cca-f23d-4a27-9115-615e1edb59dc" /> |
@@ -281,6 +283,10 @@ Other configurations (such as **single motor** inertia-reel style layouts) can b
 Within the plugin you can map any motor to any belt position.
 
 > 📢 **Important:** Since **SABT** can be upgraded over time by adding more motors or printing different parts, it is suggested that you try the standard `10Kg` output before choosing to go for more force. Most **SABT** builders have expressed satisfaction with the standard force output.
+
+### Alternative Configurations & Modifications
+
+Community members have come up with some amazing modifications and alternative configurations for **SABT**. These include custom motor mounts, seat-specific adaptations, and unique belt routing solutions. You can find more information and share your own ideas on the official [Discord](https://discord.gg/2WhCMW8h7P).
 
 ## Fitting
 
@@ -362,7 +368,11 @@ Which anchoring hole you use will depend on the exit angle of your belt cord and
 
 ### Cord Alignment
 
-It is important that the cord is aligned such that it does not rub against the _sides_ of the pulley housing. The housing is designed to freely rotate with the cord at any angle along the axis of the motor; so if you move your chair backwards or forwards, it doesn't cause a problem. However the motor pulleys must line up perfectly underneath the seat's belt holes to avoid rubbing. In other words, the motor axles must be _perpendicular_ to the cords:
+When viewed from behind (perpendicular to the motor axis), the cords should appear to exit the pulley covers in a straight line towards the belt attachment point, which usually means having the motors positioned directly under seat's belt guide holes.
+
+A little deviation is fine (and may be required in some configurations), but the goal is to avoid having the cord rub against the sides of the pulley housing.
+
+If you must have a slight exit angle, try to make this _towards the motor body_.
 
 ![Pulley Alignment](https://github.com/user-attachments/assets/6ec85e2f-677c-4701-b27d-69fdb16ac114)
 

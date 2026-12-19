@@ -1,5 +1,3 @@
-> 📢 **Important:** This is a _pre-release_ of the project and considered to be under active development and testing. If you're not prepared to do some tinkering and/or deal with initial usability issues, it is recommended that you do not attempt to build it right now and instead wait for the `v1.0` release (expected _mid-December_)
-
 > 📰 **Latest News:** We now have a [Discord Server](https://discord.gg/YwW3TvEJEv) for pre-build questions, troubleshooting and technical support. You can also share details and photos of your build there!
 
 ![SABT Logo](https://github.com/user-attachments/assets/b6603db9-19e0-4a30-8c0e-a23675a9797a)
@@ -132,5 +130,3 @@ With that said, design measures have been taken with safety in mind. See [SAFETY
 ## How Do I Get Started?
 
 Read through the [instructions](/INSTRUCTIONS.md) to get a better idea of what's involved and how to proceed.
-
-> 📢 **Important:** This is a _pre-release_ of the project and considered to be under active development and testing. If you're not prepared to do some tinkering and/or deal with initial usability issues, it is recommended that you do not attempt to build it right now and instead wait for the `v1.0` release (expected _mid-December_)
