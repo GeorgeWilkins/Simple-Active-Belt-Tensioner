@@ -704,4 +704,35 @@ Si votre contrôleur de moteur n’est toujours pas détecté, vous pouvez aussi
     <value>#Erreur de connexion série
 Impossible d’établir une connexion avec le contrôleur de moteur. L’hôte a refusé l’accès au port série avec le message suivant :</value>
   </data>
+  <data name="SABT_Label_AutomaticUpdates" xml:space="preserve">
+    <value>Mettre à jour automatiquement</value>
+  </data>
+  <data name="SABT_Text_AutomaticUpdates" xml:space="preserve">
+    <value>Lorsque cette option est activée, le plugin recherchera automatiquement les mises à jour au premier lancement de **SimHub**. Si une mise à jour est disponible, vous serez invité à l'installer automatiquement.
+
+Si vous préférez, cette option peut être désactivée et le bouton **Vérifier les mises à jour du plugin** peut être utilisé à la place ; ou vous pouvez installer manuellement le plugin en téléchargeant les fichiers depuis **GitHub** et en les copiant dans votre répertoire **SimHub**.</value>
+  </data>
+  <data name="SABT_Message_UpdateAvailable" xml:space="preserve">
+    <value>#Mise à jour disponible
+Une nouvelle version de **SABT** est maintenant disponible ({0}).
+
+Souhaitez-vous l'installer maintenant ?</value>
+  </data>
+  <data name="SABT_Message_UpdateFailed" xml:space="preserve">
+    <value>#Échec de la mise à jour
+La mise à jour de **SABT** n'a pas pu être installée automatiquement.
+
+Vous devrez télécharger la mise à jour depuis **GitHub** et copier les fichiers du plugin dans votre répertoire d'installation **SimHub** manuellement.</value>
+  </data>
+  <data name="SABT_Button_CheckForUpdates" xml:space="preserve">
+    <value>Vérifier les mises à jour du plugin</value>
+  </data>
+  <data name="SABT_Message_UpdateNotAvailable" xml:space="preserve">
+    <value>#Aucune mise à jour disponible
+Vous avez déjà installé la dernière version de **SABT**.</value>
+  </data>
+  <data name="SABT_Message_UpdateCheckFailed" xml:space="preserve">
+    <value>#Échec de la vérification des mises à jour
+La dernière version de **SABT** n'a pas pu être vérifiée. Il peut s'agir d'un problème de connectivité temporaire.</value>
+  </data>
 </root>

@@ -40,7 +40,7 @@ The plugin contains instructions on how to initially set up the motors; a one-ti
 
 Beyond that, everything is documented within the plugin; including descriptions of the various sliders and options that control how the effects are applied.
 
-![SABT Plugin](https://github.com/user-attachments/assets/1b047370-d27f-45a7-aa17-3123e560ef01)
+![SABT Plugin](https://github.com/user-attachments/assets/7ba96f4e-79b0-4db4-890f-69e879404e07)
 
 ### 📢 Important
 _SimHub_ has an optional feature called _"Arduino"_, which may or may not be enabled in your installation. It is _completely unrelated to SABT_ and **not required** for SABT to work.
@@ -58,3 +58,16 @@ Select the `Never scan selected ports` and toggle the numbered port that is labe
 Once you've done this, unplug the SABT controller's USB cable, close _SimHub_ and then reopen it; finally plugging back in the USB cable. Our plugin should then be able to see and communicate with the motor controller.
 
 Unfortunately _SimHub_ plugins and features can cause conflicts with each other, including SABT. If you've tried the steps above and are still having communication issues, have a look a the [FAQ.md](FAQ.md) document and finally reach out via [a new discussion](/discussions/new/choose) or [create a new issue](/issues/new), describing your problem and including _SimHub_ logs.
+
+## Updating The Plugin
+The plugin is capable of automatically updating itself; so you don't need to manually download, extract and copy over the files every time.
+
+However it will never install an update without asking for your permission to proceed.
+
+Details of how this works and the data that is exchanged are documented under [PRIVACY.md](/PRIVACY.md).
+
+If you would prefer not to use this functionality, you can disable the `Update Automatically` option under the `Preferences` tab of the plugin.
+
+You can still use the `Check For Plugin Update` button at the bottom of the `Configuration` tab to manually trigger an automatic update. Alternatively you can perform a _fully manual_ update, which is identical to the first-time installation [described above](#downloading--installing-the-plugin).
+
+If you experience issues after a plugin update, the `Reset Settings & Profiles` button may resolve these; but _will_ delete any game and vehicle profiles you have created.

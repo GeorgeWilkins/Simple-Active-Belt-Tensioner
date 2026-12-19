@@ -524,6 +524,8 @@
 
                                     <styles:SHButtonPrimary HorizontalAlignment="Stretch" Click="CopySettingsToClipboard" Margin="0,10,0,0" Content="{SLoc SABT_Button_CopySettingsToClipboard}" />
 
+                                    <styles:SHButtonPrimary HorizontalAlignment="Stretch" Click="CheckForUpdates" Margin="0,10,0,0" Content="{SLoc SABT_Button_CheckForUpdates}" />
+
                                 </StackPanel>
 
                             </styles:SHTitledGroup>
@@ -539,6 +541,16 @@
                                         <TextBlock TextWrapping="WrapWithOverflow" Margin="0,0,0,0" LineHeight="20">
                                             <local:MarkdownFormattedText Key="SABT_Text_Preferences" />
                                         </TextBlock>
+
+                                        <ContentControl Style="{StaticResource SettingStyle}">
+                                            <StackPanel>
+                                                <Label Content="{SLoc SABT_Label_AutomaticUpdates}" Margin="-5,-4,0,0" FontWeight="Bold" />
+                                                <TextBlock LineHeight="20" TextWrapping="WrapWithOverflow" Margin="1,0,0,5">
+                                                    <local:MarkdownFormattedText Key="SABT_Text_AutomaticUpdates" />
+                                                </TextBlock>
+                                                <styles:SHToggleCheckbox IsChecked="{Binding Settings.IsAutomaticallyUpdating, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+                                        </ContentControl>
 
                                         <ContentControl Style="{StaticResource SettingStyle}">
                                             <StackPanel>

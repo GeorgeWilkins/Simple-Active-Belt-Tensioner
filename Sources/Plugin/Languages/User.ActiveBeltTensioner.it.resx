@@ -704,4 +704,35 @@ Se il controller del motore continua a non essere rilevato, puoi anche provare:
     <value>#Errore di connessione seriale
 Non è stato possibile stabilire una connessione al controllore del motore. L'host ha rifiutato l'accesso alla porta seriale con il seguente messaggio:</value>
   </data>
+  <data name="SABT_Label_AutomaticUpdates" xml:space="preserve">
+    <value>Aggiorna automaticamente</value>
+  </data>
+  <data name="SABT_Text_AutomaticUpdates" xml:space="preserve">
+    <value>Quando abilitato, il plugin controllerà automaticamente la presenza di aggiornamenti al primo avvio di **SimHub**. Se è disponibile un aggiornamento, ti verrà chiesto di installarlo automaticamente.
+
+Se preferisci, questa opzione può essere disabilitata e il pulsante **Controlla aggiornamenti plugin** può essere utilizzato al suo posto; oppure puoi installare manualmente il plugin scaricando i file da **GitHub** e copiandoli nella tua directory di **SimHub**.</value>
+  </data>
+  <data name="SABT_Message_UpdateAvailable" xml:space="preserve">
+    <value>#Aggiornamento disponibile
+È ora disponibile una nuova versione di **SABT** ({0}).
+
+Vuoi installarla ora?</value>
+  </data>
+  <data name="SABT_Message_UpdateFailed" xml:space="preserve">
+    <value>#Aggiornamento non riuscito
+Non è stato possibile installare automaticamente l'aggiornamento di **SABT**.
+
+Sarà necessario scaricare l'aggiornamento da **GitHub** e copiare manualmente i file del plugin nella directory di installazione di **SimHub**.</value>
+  </data>
+  <data name="SABT_Button_CheckForUpdates" xml:space="preserve">
+    <value>Controlla aggiornamenti plugin</value>
+  </data>
+  <data name="SABT_Message_UpdateNotAvailable" xml:space="preserve">
+    <value>#Nessun aggiornamento disponibile
+Hai già installato l'ultima versione di **SABT**.</value>
+  </data>
+  <data name="SABT_Message_UpdateCheckFailed" xml:space="preserve">
+    <value>#Controllo aggiornamenti non riuscito
+Non è stato possibile verificare l'ultima versione di **SABT**. Potrebbe esserci un problema temporaneo di connettività.</value>
+  </data>
 </root>
