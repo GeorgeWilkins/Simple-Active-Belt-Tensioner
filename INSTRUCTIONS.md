@@ -239,15 +239,11 @@ The controller board sends power and commands to the motors. To prevent shorting
 | 3 | Insert two `M5` nuts into the inside faces of the bracket ends and thread in the `M5` bolts from the outside; no more than a couple turns (so their ends are flush with the nuts). | <img alt="Inserting Nuts &amp; Bolts" src="https://github.com/user-attachments/assets/101801b7-8bd0-4d2d-87ea-de82c328abc3" /> |
 | 4 | Position the roller between the bracket ends and start screwing in the bolts all the way, securing the roller in place. | <img alt="Attaching The Roller" src="https://github.com/user-attachments/assets/e11869d2-476c-4c38-9d3c-7a2a77a1a002" /> |
 | 5 | Take the partially assembled roller and remaining parts to your sim rig. | <img alt="Partially Assembled" src="https://github.com/user-attachments/assets/5c4cee84-597f-486d-bb97-32495b3fea70" /> |
-| 6 | Establish where you'd like to mount the roller and which positioning holes you'll use. The roller must be as close to horizontal as possible and nideally cover the entire width of the belt guide hole. Horizontal guides only require two holes/bolts, while angled guides typically require three to prevent sideways movement. | <img alt="Positioning" src="https://github.com/user-attachments/assets/d017e2b1-ba2c-474e-b093-8fd3d113bb2d" /> |
+| 6 | Establish where you'd like to mount the roller and which positioning holes you'll use. The roller must be as close to horizontal as possible and nideally cover the entire width of the belt guide hole. Horizontal guides only require two holes/bolts, while angled guides typically require three to prevent sideways movement.<br />![Belt Guide Shapes](https://github.com/user-attachments/assets/94a605c8-a9ac-47c6-b105-aced3dc22706) | <img alt="Positioning" src="https://github.com/user-attachments/assets/d017e2b1-ba2c-474e-b093-8fd3d113bb2d" /> |
 | 7 | On the face plate, find the corresponding holes to the ones you previously chose and insert the `M5` bolts. Place the printed spacers over those. | <img alt="Bolts &amp; Spacers" src="https://github.com/user-attachments/assets/bdc1d8c4-473c-4288-af75-3b34a11f1ddd" /> |
 | 8 | Position the face plate inside the belt guide, with the bolts resting on the bottom face of the belt guide hole. At this point you may need to feed through your belt, as there may not be space to do so once the roller is fitted. | <img alt="Face Plate" src="https://github.com/user-attachments/assets/bdd1d0ff-f4ad-416a-adb2-47f3e3ba973a" /> |
 | 9 | Line up the bracket with the face plate and bolts, then insert the `M5` nuts and tighten from the other side. The face plate and bracket should _lightly_ clamp to the front and back faces of the seat's belt guide. | <img alt="Bracket Installation" src="https://github.com/user-attachments/assets/e4ea8a58-6077-4737-b605-f50408402cb3" /> |
 | 10 | Repeat for the other side and if you haven't already, feed the belts through and check that everything is moving freely. | <img alt="Installed" src="https://github.com/user-attachments/assets/25cc1bc9-0394-4d3c-9786-6b8a722edbae" /> |
-
-The choice of which holes to use is up to you and very much specific to your seat design. Below are some placement examples for common seat belt guide shapes. Note that horizontal belt guides can be fitted with only two `M5` positioning bolts, while angled guides usually need three to prevent sideways movement:
-
-![Belt Guide Shapes](https://github.com/user-attachments/assets/94a605c8-a9ac-47c6-b105-aced3dc22706)
 
 ### Back-Driving Protection
 
@@ -264,7 +260,7 @@ The choice of which holes to use is up to you and very much specific to your sea
 ## Configurations
 **SABT** supports a wide variety of configurations; some of which are illustrated below:
 
-![Layouts](https://github.com/user-attachments/assets/08ea101a-9048-48ad-88ee-3bb640d5036d)
+![Layouts](https://github.com/user-attachments/assets/5da94522-07b7-4334-802b-9d92400a162f)
 
 The main options are which belts you'd like to be **active** and how much **force** you desire:
 - I want **active shoulder belts**
@@ -306,6 +302,8 @@ Also consider visiting our _Discord_ [support](https://discord.gg/ccMynUxRVa) or
 
 ### Video Guides
 [![Pulley Guide](https://github.com/user-attachments/assets/814b8002-cfd0-4495-8b5e-566ffa27c1b8)](https://youtu.be/M0-eGNMEdT8)
+
+More video guides will be added soon.
 
 ## Wiring Up
 
