@@ -380,4 +380,7 @@ See the [/Software/](/Software/) directory for the _SimHub_ plugin download and 
 
 ## Troubleshooting
 
-See the [FAQ.md](FAQ.md) document for common issues and their solutions. If you have any questions or need further assistance, please reach out via [a new discussion](/discussions/new/choose) or [create a new issue](/issues/new) describing your problem or request.
+See the [FAQ.md](FAQ.md) document for common issues and their solutions. If you have any questions or need further assistance, please reach out via:
+- A new GitHub [discussion](/discussions/new/choose)
+- A new GitHub [issue](/issues/new) describing your problem or request
+- The Discord [support & troubleshooting](https://discord.gg/ccMynUxRVa) channel
