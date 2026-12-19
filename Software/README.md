@@ -59,7 +59,7 @@ Once you've done this, unplug the SABT controller's USB cable, close _SimHub_ an
 
 Unfortunately _SimHub_ plugins and features can cause conflicts with each other, including SABT. If you've tried the steps above and are still having communication issues, have a look a the [FAQ.md](FAQ.md) document and finally reach out via [a new discussion](/discussions/new/choose) or [create a new issue](/issues/new), describing your problem and including _SimHub_ logs.
 
-### Automatic Updates
+## Updating The Plugin
 The plugin is capable of automatically updating itself; so you don't need to manually download, extract and copy over the files every time.
 
 However it will never install an update without asking for your permission to proceed.
@@ -67,3 +67,7 @@ However it will never install an update without asking for your permission to pr
 Details of how this works and the data that is exchanged are documented under [PRIVACY.md](/PRIVACY.md).
 
 If you would prefer not to use this functionality, you can disable the `Update Automatically` option under the `Preferences` tab of the plugin.
+
+You can still use the `Check For Plugin Update` button at the bottom of the `Configuration` tab to manually trigger an automatic update. Alternatively you can perform a _fully manual_ update, which is identical to the first-time installation [described above](#downloading--installing-the-plugin).
+
+If you experience issues after a plugin update, the `Reset Settings & Profiles` button may resolve these; but _will_ delete any game and vehicle profiles you have created.
