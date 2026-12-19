@@ -35,8 +35,6 @@ Note that you **do not** need a _'Motion License'_ to use this tensioner. The re
 
 You can change the language of the plugin (and SimHub itself) from `Settings` > `General` > `Language`.
 
-When automatic updates are enabled, the plugin checks for updates upon startup. If you approve an update, it downloads the plugin ZIP, closes SimHub, installs the files, and restarts SimHub.
-
 ## Configuring The Plugin
 The plugin contains instructions on how to initially set up the motors; a one-time process that uniquely identifies each motor so the plugin can send commands to each motor separately.
 
